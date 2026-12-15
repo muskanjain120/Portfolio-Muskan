@@ -151,13 +151,13 @@ export const HeroSection: React.FC = () => {
       {/* Subtle Golden Ambient 3D Particles */}
       <NeuralDataCore />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-10">
         {/* ==================== 1 & 2. EDITORIAL PORTFOLIO + PORTRAIT HERO POSTER ==================== */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto overflow-hidden rounded-[2.2rem] border border-[#F2C968]/45 bg-gradient-to-br from-[#C89328] via-[#AD7818] to-[#7D530B] shadow-[0_32px_80px_-18px_rgba(0,0,0,0.9)]"
+          className="relative mx-auto w-full overflow-hidden rounded-[2rem] border border-[#F2C968]/45 bg-gradient-to-br from-[#C89328] via-[#AD7818] to-[#7D530B] shadow-[0_32px_80px_-18px_rgba(0,0,0,0.9)]"
         >
           {/* Subtle sunlight/editorial vignette inside the poster */}
           <div
@@ -166,15 +166,15 @@ export const HeroSection: React.FC = () => {
           />
 
           {/* Top Bar Accent Strip */}
-          <div className="relative z-20 flex items-center justify-between px-6 pt-5 sm:px-10 sm:pt-6">
+          <div className="relative z-20 flex items-center justify-between px-6 pt-5 sm:px-12 sm:pt-6">
             <div className="flex items-center gap-2.5">
               <span className="h-2.5 w-2.5 rounded-full bg-[#FAF3E0] shadow-[0_0_8px_rgba(250,243,224,0.7)]" />
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#FAF3E0]/90">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#FAF3E0]/90 sm:text-xs">
                 AI &amp; ML Edition · 2025
               </span>
             </div>
 
-            <div className="hidden items-center gap-5 font-sans text-xs font-semibold text-[#1E1607] sm:flex">
+            <div className="hidden items-center gap-6 font-sans text-xs font-semibold text-[#1E1607] sm:flex md:text-sm">
               <button
                 type="button"
                 onClick={() => scrollToSection('about')}
@@ -206,11 +206,11 @@ export const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Massive Split-Tone "PORTFOLIO" Backdrop Typography */}
-          <div className="relative z-10 mt-2 px-3 sm:mt-1 sm:px-7">
+          {/* Massive Edge-to-Edge Split-Tone "PORTFOLIO" Backdrop Typography */}
+          <div className="relative z-10 mt-2 px-4 sm:mt-1 sm:px-10">
             <h1
               aria-label="Portfolio — Muskan Jain"
-              className="font-poster select-none text-center text-[clamp(4.1rem,14.5vw,9.75rem)] uppercase leading-[0.83] tracking-[-0.02em]"
+              className="font-poster flex w-full select-none items-center justify-center whitespace-nowrap text-center text-[clamp(3.6rem,15.5vw,13.8rem)] uppercase leading-[0.82] tracking-[-0.015em]"
             >
               <span className="text-[#FAF3E0] drop-shadow-[0_10px_24px_rgba(20,14,4,0.28)]">
                 PORT
@@ -220,10 +220,10 @@ export const HeroSection: React.FC = () => {
           </div>
 
           {/* Foreground 3-Column Editorial Poster Grid Overlapping "PORTFOLIO" */}
-          <div className="relative z-20 -mt-10 grid items-end gap-6 px-6 pb-8 sm:-mt-16 sm:grid-cols-12 sm:gap-4 sm:px-10 sm:pb-10 lg:-mt-24">
+          <div className="relative z-20 -mt-10 grid items-end gap-6 px-6 pb-8 sm:-mt-16 sm:grid-cols-12 sm:gap-6 sm:px-12 sm:pb-10 lg:-mt-28 xl:-mt-32">
             {/* Bottom-Left Stacked Tagline */}
-            <div className="order-2 hidden pb-3 sm:order-1 sm:col-span-3 sm:block">
-              <p className="font-display text-xs font-semibold uppercase leading-[1.38] tracking-[0.14em] text-[#FAF3E0] md:text-sm">
+            <div className="order-2 hidden pb-4 sm:order-1 sm:col-span-3 sm:block">
+              <p className="font-display text-sm font-semibold uppercase leading-[1.42] tracking-[0.16em] text-[#FAF3E0] lg:text-base">
                 TURNING
                 <br />
                 DATA
@@ -234,56 +234,56 @@ export const HeroSection: React.FC = () => {
                 <br />
                 INTELLIGENCE.
               </p>
-              <div className="mt-3 h-[2px] w-7 bg-[#FAF3E0]/85" />
+              <div className="mt-4 h-[2px] w-10 bg-[#FAF3E0]/85" />
             </div>
 
-            {/* Center-Left Large Portrait Cutout Overlapping PORTFOLIO */}
-            <div className="order-1 flex justify-center sm:order-2 sm:col-span-5 sm:justify-start">
+            {/* Center Large Portrait Cutout Overlapping PORTFOLIO */}
+            <div className="order-1 flex justify-center sm:order-2 sm:col-span-5">
               <div className="relative -mb-8 sm:-mb-10">
                 <img
                   src={PORTFOLIO_DATA.identity.portraitCutoutPath}
                   alt="Muskan Jain"
-                  className="h-[290px] w-auto object-contain object-bottom drop-shadow-[14px_18px_28px_rgba(18,13,4,0.78)] sm:h-[340px] md:h-[400px]"
+                  className="h-[300px] w-auto object-contain object-bottom drop-shadow-[14px_18px_28px_rgba(18,13,4,0.78)] sm:h-[370px] md:h-[430px] lg:h-[480px]"
                 />
               </div>
             </div>
 
             {/* Right-Side Overlapping Handwritten Signature + Surname + Role + Intro + CTAs */}
-            <div className="order-3 flex flex-col items-center text-center sm:col-span-4 sm:items-start sm:pb-2 sm:text-left">
+            <div className="order-3 flex flex-col items-center text-center sm:col-span-4 sm:items-start sm:pb-3 sm:text-left">
               {/* Flowing Script First Name overlapping dark FOLIO area */}
-              <div className="relative sm:-ml-6 sm:-mt-8">
-                <span className="font-script block -rotate-6 text-5xl leading-none text-[#FAF3E0] drop-shadow-[0_6px_16px_rgba(20,14,4,0.55)] sm:text-6xl md:text-7xl">
+              <div className="relative sm:-ml-8 sm:-mt-10">
+                <span className="font-script block -rotate-6 text-5xl leading-none text-[#FAF3E0] drop-shadow-[0_6px_16px_rgba(20,14,4,0.55)] sm:text-6xl md:text-7xl lg:text-8xl">
                   Muskan
                 </span>
-                <span className="font-poster mt-1 block pl-8 text-4xl uppercase leading-[0.88] tracking-[0.04em] text-[#211705] sm:pl-14 sm:text-5xl">
+                <span className="font-poster mt-1 block pl-8 text-4xl uppercase leading-[0.88] tracking-[0.04em] text-[#211705] sm:pl-16 sm:text-5xl lg:text-6xl">
                   JAIN
                 </span>
               </div>
 
-              <p className="mt-4 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-[#FAF3E0] sm:text-xs">
+              <p className="mt-4 font-display text-xs font-bold uppercase tracking-[0.18em] text-[#FAF3E0] lg:text-sm">
                 {PORTFOLIO_DATA.identity.heroRole}
               </p>
-              <div className="my-2.5 h-[1.5px] w-8 bg-[#FAF3E0]/75" />
+              <div className="my-3 h-[1.5px] w-10 bg-[#FAF3E0]/75" />
 
-              <p className="max-w-xs text-xs leading-relaxed text-[#FAF3E0]/92">
+              <p className="max-w-sm text-xs leading-relaxed text-[#FAF3E0]/92 sm:text-sm">
                 {PORTFOLIO_DATA.identity.heroIntro}
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
                 <MagneticButton
                   onClick={() => scrollToSection('projects')}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF3E0] px-5 py-2.5 font-display text-xs font-bold text-[#14120B] shadow-[0_8px_22px_rgba(20,14,4,0.35)] transition-all hover:bg-[#F2C968]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#FAF3E0] px-6 py-3 font-display text-xs font-bold text-[#14120B] shadow-[0_8px_22px_rgba(20,14,4,0.35)] transition-all hover:bg-[#F2C968] sm:text-sm"
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <Sparkles className="h-4 w-4" />
                   <span>Explore Work</span>
                 </MagneticButton>
 
                 <MagneticButton
                   href={PORTFOLIO_DATA.identity.resumePath}
                   download={PORTFOLIO_DATA.identity.resumeFileName}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#FAF3E0]/60 bg-[#1B170D]/80 px-5 py-2.5 font-display text-xs font-semibold text-[#FAF3E0] transition-all hover:border-[#FAF3E0] hover:bg-[#14120B]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#FAF3E0]/60 bg-[#1B170D]/80 px-6 py-3 font-display text-xs font-semibold text-[#FAF3E0] transition-all hover:border-[#FAF3E0] hover:bg-[#14120B] sm:text-sm"
                 >
-                  <Download className="h-3.5 w-3.5 text-[#F2C968]" />
+                  <Download className="h-4 w-4 text-[#F2C968]" />
                   <span>Resume</span>
                 </MagneticButton>
               </div>
@@ -292,7 +292,7 @@ export const HeroSection: React.FC = () => {
         </motion.div>
 
         {/* ==================== 3. GEOMETRIC BRIDGE & 3D METALLIC EMBLEM ==================== */}
-        <div className="relative mx-auto flex max-w-3xl items-center justify-between px-4 py-5 sm:px-8">
+        <div className="relative mx-auto flex max-w-5xl items-center justify-between px-4 py-6 sm:px-8">
           {/* Left Cream Pill Button (GitHub) */}
           <a
             href={PORTFOLIO_DATA.contact.github}
@@ -341,7 +341,7 @@ export const HeroSection: React.FC = () => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="relative mx-auto mt-3 max-w-3xl"
+          className="relative mx-auto mt-3 max-w-5xl"
         >
           {/* Floating Top Header Pill */}
           <div className="relative z-20 mx-auto -mb-5 w-fit rounded-2xl border border-[#FAF3E0]/75 bg-gradient-to-b from-[#FAF3E0] to-[#D6CCB4] px-8 py-2.5 text-center text-[#14120B] shadow-[0_12px_28px_rgba(0,0,0,0.45)]">
@@ -365,7 +365,7 @@ export const HeroSection: React.FC = () => {
               TMU · 2023–Present
             </div>
 
-            <ul className="mx-auto max-w-xl space-y-1.5 text-xs font-medium leading-relaxed text-[#14120B] sm:text-[13px]">
+            <ul className="mx-auto max-w-2xl space-y-1.5 text-xs font-medium leading-relaxed text-[#14120B] sm:text-sm">
               {highlights.map((line) => (
                 <li key={line}>{line}</li>
               ))}
@@ -378,7 +378,7 @@ export const HeroSection: React.FC = () => {
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.3 }}
-          className="relative mx-auto mt-10 max-w-3xl"
+          className="relative mx-auto mt-10 max-w-5xl"
         >
           {/* Left & Right Golden Bracket Arcs */}
           <div className="relative flex items-center justify-center py-4">
@@ -399,7 +399,7 @@ export const HeroSection: React.FC = () => {
                 const isCenter = offset === 0;
 
                 // Subtle fan placement
-                const translateX = offset * 68;
+                const translateX = offset * 84;
                 const translateY = absOffset * 10;
                 const rotateDeg = offset * 5.5;
                 const scale = isCenter ? 1 : Math.max(0.82, 1 - absOffset * 0.08);
@@ -455,7 +455,7 @@ export const HeroSection: React.FC = () => {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous showcase card"
-                className="absolute left-3 z-40 flex h-9 w-9 items-center justify-center rounded-lg border border-[#F2C968]/50 bg-[#1B170D]/90 text-[#FAF3E0] shadow-lg transition-colors hover:bg-[#D4A237] hover:text-[#14120B] sm:left-16"
+                className="absolute left-3 z-40 flex h-9 w-9 items-center justify-center rounded-lg border border-[#F2C968]/50 bg-[#1B170D]/90 text-[#FAF3E0] shadow-lg transition-colors hover:bg-[#D4A237] hover:text-[#14120B] sm:left-24"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -464,7 +464,7 @@ export const HeroSection: React.FC = () => {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next showcase card"
-                className="absolute right-3 z-40 flex h-9 w-9 items-center justify-center rounded-lg border border-[#F2C968]/50 bg-[#1B170D]/90 text-[#FAF3E0] shadow-lg transition-colors hover:bg-[#D4A237] hover:text-[#14120B] sm:right-16"
+                className="absolute right-3 z-40 flex h-9 w-9 items-center justify-center rounded-lg border border-[#F2C968]/50 bg-[#1B170D]/90 text-[#FAF3E0] shadow-lg transition-colors hover:bg-[#D4A237] hover:text-[#14120B] sm:right-24"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
