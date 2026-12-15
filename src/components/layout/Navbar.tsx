@@ -7,9 +7,13 @@ import { MagneticButton } from '../ui/MagneticButton';
 
 interface NavbarProps {
   onOpenAbout: () => void;
+  onOpenSkills: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenAbout }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenAbout,
+  onOpenSkills,
+}) => {
   const sectionIds = useMemo(
     () => PORTFOLIO_DATA.navigation.map((item) => item.id),
     []
@@ -38,6 +42,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAbout }) => {
     setMobileOpen(false);
     if (id === 'about') {
       onOpenAbout();
+      return;
+    }
+    if (id === 'skills') {
+      onOpenSkills();
       return;
     }
     const target = document.getElementById(id);

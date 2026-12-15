@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
+  ArrowUpRight,
   BarChart3,
   Brain,
   Code2,
@@ -12,6 +13,10 @@ import {
 import { PORTFOLIO_DATA, SkillCategory } from '../../data/portfolio';
 import { SectionHeader } from '../ui/SectionHeader';
 import { TiltCard } from '../ui/TiltCard';
+
+interface SkillsSectionProps {
+  onOpenSkills: () => void;
+}
 
 const CATEGORY_ICONS: Record<string, React.ElementType> = {
   programming: Code2,
@@ -46,7 +51,7 @@ const ACCENT_STYLES: Record<
   },
 };
 
-export const SkillsSection: React.FC = () => {
+export const SkillsSection: React.FC<SkillsSectionProps> = ({ onOpenSkills }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const visibleCategories =
@@ -103,6 +108,14 @@ export const SkillsSection: React.FC = () => {
                 {cat.title}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={onOpenSkills}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#F2C968]/55 bg-[#D4A237]/20 px-4 py-1.5 font-mono text-xs font-semibold text-[#FAF3E0] transition-all hover:border-[#FAF3E0] hover:bg-[#D4A237]/35"
+            >
+              <span>Open 3D Skills Lab</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#F2C968]" />
+            </button>
           </div>
         </div>
 

@@ -6,6 +6,7 @@ import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { AboutEditorialView } from './components/sections/AboutEditorialView';
 import { SkillsSection } from './components/sections/SkillsSection';
+import { SkillsShowcaseView } from './components/sections/SkillsShowcaseView';
 import { ExperienceSection } from './components/sections/ExperienceSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
 import { EducationSection } from './components/sections/EducationSection';
@@ -17,9 +18,11 @@ import { ScrollProgress } from './components/ui/ScrollProgress';
 
 export function App() {
   const [aboutEditorialOpen, setAboutEditorialOpen] = useState(false);
+  const [skillsShowcaseOpen, setSkillsShowcaseOpen] = useState(false);
 
-  const handleNavigateFromAbout = (sectionId: string) => {
+  const handleNavigateFromOverlay = (sectionId: string) => {
     setAboutEditorialOpen(false);
+    setSkillsShowcaseOpen(false);
     setTimeout(() => {
       const target = document.getElementById(sectionId);
       if (target) {
@@ -33,11 +36,35 @@ export function App() {
       <div className="relative min-h-screen bg-[#14120B] text-[#FAF3E0]">
         <ScrollProgress />
         <CustomCursor />
-        <Navbar onOpenAbout={() => setAboutEditorialOpen(true)} />
+        <Navbar
+          onOpenAbout={() => {
+            setSkillsShowcaseOpen(false);
+            setAboutEditorialOpen(true);
+          }}
+          onOpenSkills={() => {
+            setAboutEditorialOpen(false);
+            setSkillsShowcaseOpen(true);
+          }}
+        />
         <main>
-          <HeroSection onOpenAbout={() => setAboutEditorialOpen(true)} />
-          <AboutSection onOpenAbout={() => setAboutEditorialOpen(true)} />
-          <SkillsSection />
+          <HeroSection
+            onOpenAbout={() => {
+              setSkillsShowcaseOpen(false);
+              setAboutEditorialOpen(true);
+            }}
+          />
+          <AboutSection
+            onOpenAbout={() => {
+              setSkillsShowcaseOpen(false);
+              setAboutEditorialOpen(true);
+            }}
+          />
+          <SkillsSection
+            onOpenSkills={() => {
+              setAboutEditorialOpen(false);
+              setSkillsShowcaseOpen(true);
+            }}
+          />
           <ExperienceSection />
           <ProjectsSection />
           <EducationSection />
@@ -50,7 +77,13 @@ export function App() {
         <AboutEditorialView
           isOpen={aboutEditorialOpen}
           onClose={() => setAboutEditorialOpen(false)}
-          onNavigateHomeSection={handleNavigateFromAbout}
+          onNavigateHomeSection={handleNavigateFromOverlay}
+        />
+
+        <SkillsShowcaseView
+          isOpen={skillsShowcaseOpen}
+          onClose={() => setSkillsShowcaseOpen(false)}
+          onNavigateHomeSection={handleNavigateFromOverlay}
         />
       </div>
     </MotionConfig>
