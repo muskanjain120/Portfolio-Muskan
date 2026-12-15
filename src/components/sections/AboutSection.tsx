@@ -1,11 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { BrainCircuit, Compass, Database, GraduationCap } from 'lucide-react';
+import { ArrowUpRight, BrainCircuit, Compass, Database, GraduationCap } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../../data/portfolio';
 import { SectionHeader } from '../ui/SectionHeader';
 import { TiltCard } from '../ui/TiltCard';
 
-export const AboutSection: React.FC = () => {
+interface AboutSectionProps {
+  onOpenAbout: () => void;
+}
+
+export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenAbout }) => {
   const focusPillars = [
     {
       icon: Database,
@@ -161,6 +165,17 @@ export const AboutSection: React.FC = () => {
                   </motion.div>
                 );
               })}
+            </div>
+
+            <div>
+              <button
+                type="button"
+                onClick={onOpenAbout}
+                className="inline-flex items-center gap-2 rounded-full border border-[#F2C968]/50 bg-[#D4A237]/15 px-6 py-3 font-display text-xs font-semibold text-[#FAF3E0] transition-all hover:border-[#FAF3E0] hover:bg-[#D4A237]/30"
+              >
+                <span>Open Editorial About Dossier</span>
+                <ArrowUpRight className="h-4 w-4 text-[#F2C968]" />
+              </button>
             </div>
           </motion.div>
         </div>

@@ -106,7 +106,11 @@ const PixelGhostBadge: React.FC<{ flip?: boolean }> = ({ flip = false }) => (
   </svg>
 );
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onOpenAbout: () => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenAbout }) => {
   const [activeCardIndex, setActiveCardIndex] = useState<number>(2);
 
   const scrollToSection = (id: string) => {
@@ -177,7 +181,7 @@ export const HeroSection: React.FC = () => {
             <div className="hidden items-center gap-6 font-sans text-xs font-semibold text-[#1E1607] sm:flex md:text-sm">
               <button
                 type="button"
-                onClick={() => scrollToSection('about')}
+                onClick={onOpenAbout}
                 className="transition-opacity hover:opacity-65"
               >
                 About

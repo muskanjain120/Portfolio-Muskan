@@ -5,7 +5,11 @@ import { PORTFOLIO_DATA } from '../../data/portfolio';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { MagneticButton } from '../ui/MagneticButton';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenAbout: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenAbout }) => {
   const sectionIds = useMemo(
     () => PORTFOLIO_DATA.navigation.map((item) => item.id),
     []
@@ -32,6 +36,10 @@ export const Navbar: React.FC = () => {
 
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
+    if (id === 'about') {
+      onOpenAbout();
+      return;
+    }
     const target = document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
