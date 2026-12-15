@@ -14,6 +14,8 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-serif-editorial: "Playfair Display", Georgia, serif;
   --font-pixel: "Silkscreen", ui-monospace, monospace;
+  --font-poster: "Anton", Impact, system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
 }
 
 @layer base {
@@ -53,6 +55,14 @@
 
   .font-pixel {
     font-family: var(--font-pixel);
+  }
+
+  .font-poster {
+    font-family: var(--font-poster);
+  }
+
+  .font-script {
+    font-family: var(--font-script);
   }
 
   section[id] {

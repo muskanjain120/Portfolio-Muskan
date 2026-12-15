@@ -151,30 +151,30 @@ export const HeroSection: React.FC = () => {
       {/* Subtle Golden Ambient 3D Particles */}
       <NeuralDataCore />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
-        {/* ==================== 1. TOP GOLDEN HEADER CHASSIS ==================== */}
+      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6">
+        {/* ==================== 1 & 2. EDITORIAL PORTFOLIO + PORTRAIT HERO POSTER ==================== */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto max-w-3xl"
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mx-auto overflow-hidden rounded-[2.2rem] border border-[#F2C968]/45 bg-gradient-to-br from-[#C89328] via-[#AD7818] to-[#7D530B] shadow-[0_32px_80px_-18px_rgba(0,0,0,0.9)]"
         >
-          {/* Upper Mustang-Gold Header Plate */}
-          <div className="relative mx-auto flex h-24 items-center justify-between rounded-t-[2.2rem] rounded-b-[1.5rem] border border-[#F2C968]/40 bg-gradient-to-b from-[#E5B64B] via-[#D4A237] to-[#B78420] px-5 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.75)] sm:h-28 sm:px-8">
-            {/* Left Cutout Pill + Metallic Oval Carabiner Ring + Monogram Tag */}
-            <div className="relative flex items-center">
-              <div className="h-8 w-24 rounded-full bg-[#1B170D] shadow-inner sm:h-9 sm:w-32" />
-              {/* Hanging silver oval ring */}
-              <div className="absolute left-3 top-2 flex flex-col items-center">
-                <div className="h-14 w-9 rounded-full border-[5px] border-[#E4DEC9] shadow-[0_6px_14px_rgba(0,0,0,0.45)] sm:h-16 sm:w-10" />
-                <div className="-mt-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#D4A237]/60 bg-[#1B170D] font-serif-editorial text-xs font-bold text-[#F2C968] shadow-lg">
-                  MJ
-                </div>
-              </div>
+          {/* Subtle sunlight/editorial vignette inside the poster */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_24%,rgba(250,243,224,0.18),transparent_52%),linear-gradient(180deg,rgba(20,18,11,0.06)_0%,rgba(20,18,11,0.34)_100%)]"
+          />
+
+          {/* Top Bar Accent Strip */}
+          <div className="relative z-20 flex items-center justify-between px-6 pt-5 sm:px-10 sm:pt-6">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#FAF3E0] shadow-[0_0_8px_rgba(250,243,224,0.7)]" />
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#FAF3E0]/90">
+                AI &amp; ML Edition · 2025
+              </span>
             </div>
 
-            {/* Right Quick Label Links (Desktop) */}
-            <div className="hidden items-center gap-5 font-sans text-xs font-semibold text-[#1B170D]/85 sm:flex">
+            <div className="hidden items-center gap-5 font-sans text-xs font-semibold text-[#1E1607] sm:flex">
               <button
                 type="button"
                 onClick={() => scrollToSection('about')}
@@ -187,14 +187,14 @@ export const HeroSection: React.FC = () => {
                 onClick={() => scrollToSection('projects')}
                 className="transition-opacity hover:opacity-65"
               >
-                Portfolio
+                Projects
               </button>
               <button
                 type="button"
                 onClick={() => scrollToSection('experience')}
                 className="transition-opacity hover:opacity-65"
               >
-                Stories
+                Experience
               </button>
               <button
                 type="button"
@@ -206,123 +206,87 @@ export const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Center Circular Portrait Breaking Out Over the Header & Main Chassis */}
-          <div className="pointer-events-none absolute left-1/2 top-2 z-30 -translate-x-1/2 sm:top-1">
-            <div className="relative h-28 w-28 sm:h-36 sm:w-36">
-              {/* Curved golden outer arc (C-arc right side) */}
-              <div
-                aria-hidden="true"
-                className="absolute -inset-2.5 rounded-full border-[5px] border-transparent border-r-[#E5B64B] border-t-[#E5B64B]/80 rotate-12"
-              />
-              <div className="h-full w-full overflow-hidden rounded-full border-[3px] border-[#FAF3E0]/85 bg-[#1B170D] shadow-[0_14px_30px_rgba(0,0,0,0.65)]">
+          {/* Massive Split-Tone "PORTFOLIO" Backdrop Typography */}
+          <div className="relative z-10 mt-2 px-3 sm:mt-1 sm:px-7">
+            <h1
+              aria-label="Portfolio — Muskan Jain"
+              className="font-poster select-none text-center text-[clamp(4.1rem,14.5vw,9.75rem)] uppercase leading-[0.83] tracking-[-0.02em]"
+            >
+              <span className="text-[#FAF3E0] drop-shadow-[0_10px_24px_rgba(20,14,4,0.28)]">
+                PORT
+              </span>
+              <span className="text-[#211705]">FOLIO</span>
+            </h1>
+          </div>
+
+          {/* Foreground 3-Column Editorial Poster Grid Overlapping "PORTFOLIO" */}
+          <div className="relative z-20 -mt-10 grid items-end gap-6 px-6 pb-8 sm:-mt-16 sm:grid-cols-12 sm:gap-4 sm:px-10 sm:pb-10 lg:-mt-24">
+            {/* Bottom-Left Stacked Tagline */}
+            <div className="order-2 hidden pb-3 sm:order-1 sm:col-span-3 sm:block">
+              <p className="font-display text-xs font-semibold uppercase leading-[1.38] tracking-[0.14em] text-[#FAF3E0] md:text-sm">
+                TURNING
+                <br />
+                DATA
+                <br />
+                INTO
+                <br />
+                MEANINGFUL
+                <br />
+                INTELLIGENCE.
+              </p>
+              <div className="mt-3 h-[2px] w-7 bg-[#FAF3E0]/85" />
+            </div>
+
+            {/* Center-Left Large Portrait Cutout Overlapping PORTFOLIO */}
+            <div className="order-1 flex justify-center sm:order-2 sm:col-span-5 sm:justify-start">
+              <div className="relative -mb-8 sm:-mb-10">
                 <img
-                  src={PORTFOLIO_DATA.identity.portraitPath}
+                  src={PORTFOLIO_DATA.identity.portraitCutoutPath}
                   alt="Muskan Jain"
-                  className="h-full w-full object-cover object-top"
+                  className="h-[290px] w-auto object-contain object-bottom drop-shadow-[14px_18px_28px_rgba(18,13,4,0.78)] sm:h-[340px] md:h-[400px]"
                 />
               </div>
             </div>
-          </div>
-        </motion.div>
 
-        {/* ==================== 2. MAIN CONSOLE GLASS CHASSIS ==================== */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto -mt-4 max-w-3xl rounded-[2.2rem] border border-[#F2C968]/35 bg-gradient-to-b from-[#695626]/75 via-[#493B19]/85 to-[#332910]/92 px-6 pb-10 pt-16 shadow-[0_30px_70px_-16px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:-mt-5 sm:px-12 sm:pt-20"
-        >
-          {/* Left & Right Vertical Pill Console Handles */}
-          <div
-            aria-hidden="true"
-            className="absolute left-3 top-1/2 hidden h-32 w-2.5 -translate-y-1/2 rounded-full bg-gradient-to-b from-[#F2C968] via-[#D4A237] to-[#8E6C24] opacity-85 shadow-[0_0_12px_rgba(212,162,55,0.45)] sm:block"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute right-3 top-1/2 hidden h-32 w-2.5 -translate-y-1/2 rounded-full bg-gradient-to-b from-[#F2C968] via-[#D4A237] to-[#8E6C24] opacity-85 shadow-[0_0_12px_rgba(212,162,55,0.45)] sm:block"
-          />
-
-          {/* Top Row inside Console: Retro Pixel LOADING Bar + Greeting */}
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex items-center gap-0.5 rounded-sm border border-[#FAF3E0]/75 bg-[#1B170D]/60 p-0.5">
-                {Array.from({ length: 10 }).map((_, i) => (
-                  <span
-                    key={i}
-                    className={`h-2.5 w-2 ${
-                      i < 8 ? 'bg-[#FAF3E0]' : 'bg-[#FAF3E0]/20'
-                    }`}
-                  />
-                ))}
+            {/* Right-Side Overlapping Handwritten Signature + Surname + Role + Intro + CTAs */}
+            <div className="order-3 flex flex-col items-center text-center sm:col-span-4 sm:items-start sm:pb-2 sm:text-left">
+              {/* Flowing Script First Name overlapping dark FOLIO area */}
+              <div className="relative sm:-ml-6 sm:-mt-8">
+                <span className="font-script block -rotate-6 text-5xl leading-none text-[#FAF3E0] drop-shadow-[0_6px_16px_rgba(20,14,4,0.55)] sm:text-6xl md:text-7xl">
+                  Muskan
+                </span>
+                <span className="font-poster mt-1 block pl-8 text-4xl uppercase leading-[0.88] tracking-[0.04em] text-[#211705] sm:pl-14 sm:text-5xl">
+                  JAIN
+                </span>
               </div>
-              <p className="font-pixel text-[10px] tracking-[0.22em] text-[#FAF3E0]/90">
-                LOADING
+
+              <p className="mt-4 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-[#FAF3E0] sm:text-xs">
+                {PORTFOLIO_DATA.identity.heroRole}
               </p>
-            </div>
+              <div className="my-2.5 h-[1.5px] w-8 bg-[#FAF3E0]/75" />
 
-            <div className="text-right text-[11px] leading-tight text-[#FAF3E0]/85">
-              <p className="font-medium">Hello Data World</p>
-              <p className="text-[#F2C968]">Welcome to my space</p>
-            </div>
-          </div>
+              <p className="max-w-xs text-xs leading-relaxed text-[#FAF3E0]/92">
+                {PORTFOLIO_DATA.identity.heroIntro}
+              </p>
 
-          {/* Center Mixed Display Headline: "Port" (Serif) + "folio" (Pixel) */}
-          <div className="relative mt-6 flex flex-col items-center text-center">
-            <div className="relative inline-flex items-baseline">
-              <h1 className="flex flex-wrap items-baseline justify-center leading-none">
-                <span className="font-serif-editorial text-5xl font-bold tracking-tight text-[#FAF3E0] drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)] sm:text-7xl">
-                  Port
-                </span>
-                <span className="font-pixel text-4xl font-bold tracking-tight text-[#FAF3E0] drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)] sm:text-6xl">
-                  folio
-                </span>
-              </h1>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
+                <MagneticButton
+                  onClick={() => scrollToSection('projects')}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF3E0] px-5 py-2.5 font-display text-xs font-bold text-[#14120B] shadow-[0_8px_22px_rgba(20,14,4,0.35)] transition-all hover:bg-[#F2C968]"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Explore Work</span>
+                </MagneticButton>
 
-              {/* Pixel Companion sitting on top-right of "folio" */}
-              <div className="absolute -right-5 -top-7 sm:-right-7 sm:-top-8">
-                <PixelGhostBadge />
+                <MagneticButton
+                  href={PORTFOLIO_DATA.identity.resumePath}
+                  download={PORTFOLIO_DATA.identity.resumeFileName}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#FAF3E0]/60 bg-[#1B170D]/80 px-5 py-2.5 font-display text-xs font-semibold text-[#FAF3E0] transition-all hover:border-[#FAF3E0] hover:bg-[#14120B]"
+                >
+                  <Download className="h-3.5 w-3.5 text-[#F2C968]" />
+                  <span>Resume</span>
+                </MagneticButton>
               </div>
-            </div>
-
-            <p className="mt-2 font-pixel text-[11px] tracking-[0.14em] text-[#F2C968] sm:text-xs">
-              AI &amp; ML Edition 2025 ←
-            </p>
-
-            {/* Concise Intro */}
-            <p className="mt-5 max-w-xl text-xs leading-relaxed text-[#FAF3E0]/88 sm:text-sm">
-              {PORTFOLIO_DATA.identity.professionalSummary}
-            </p>
-
-            {/* Core Headline & Tagline */}
-            <p className="mt-3 font-display text-sm font-semibold text-[#F2C968] sm:text-base">
-              {PORTFOLIO_DATA.identity.heroHeadline}
-            </p>
-
-            {/* Bottom Console Identity Pill */}
-            <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#F2C968]/45 bg-[#8E6C24]/75 px-6 py-2 shadow-[0_10px_25px_rgba(0,0,0,0.45)]">
-              <span className="font-display text-xs font-semibold tracking-wide text-[#FAF3E0] sm:text-sm">
-                {PORTFOLIO_DATA.identity.name} | {PORTFOLIO_DATA.identity.heroRole}
-              </span>
-            </div>
-
-            {/* Primary CTAs */}
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <MagneticButton
-                onClick={() => scrollToSection('projects')}
-                className="inline-flex items-center gap-2 rounded-full bg-[#FAF3E0] px-6 py-2.5 font-display text-xs font-bold text-[#14120B] shadow-[0_8px_24px_rgba(250,243,224,0.2)] transition-all hover:bg-[#F2C968]"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Explore My Work</span>
-              </MagneticButton>
-
-              <MagneticButton
-                href={PORTFOLIO_DATA.identity.resumePath}
-                download={PORTFOLIO_DATA.identity.resumeFileName}
-                className="inline-flex items-center gap-2 rounded-full border border-[#F2C968]/55 bg-[#1B170D]/80 px-6 py-2.5 font-display text-xs font-semibold text-[#FAF3E0] transition-all hover:border-[#FAF3E0] hover:bg-[#2B2412]"
-              >
-                <Download className="h-3.5 w-3.5 text-[#F2C968]" />
-                <span>Download Resume</span>
-              </MagneticButton>
             </div>
           </div>
         </motion.div>

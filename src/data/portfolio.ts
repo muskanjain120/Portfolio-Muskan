@@ -82,6 +82,7 @@ export const PORTFOLIO_DATA = {
     resumePath: '/Muskan_Jain_Resume.pdf',
     resumeFileName: 'Muskan_Jain_Resume.pdf',
     portraitPath: '/images/muskan-portrait.jpg',
+    portraitCutoutPath: '/images/muskan-portrait-cutout.png',
   },
   contact: {
     email: 'muskan794@gmail.com',
