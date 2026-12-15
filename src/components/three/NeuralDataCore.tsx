@@ -38,47 +38,46 @@ export const NeuralDataCore: React.FC<NeuralDataCoreProps> = ({ className = '' }
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 100);
-    camera.position.set(0, 0, 7.2);
+    camera.position.set(0, 0, 7.4);
 
-    // Master group positioned slightly right on wide screens for balanced editorial framing
     const masterGroup = new THREE.Group();
     const updateGroupOffset = (w: number) => {
       if (w >= 1024) {
-        masterGroup.position.set(1.55, 0.05, 0);
-        masterGroup.scale.setScalar(1);
+        masterGroup.position.set(0.15, 0.45, -0.35);
+        masterGroup.scale.setScalar(1.05);
       } else if (w >= 768) {
-        masterGroup.position.set(0.9, 0.15, -0.4);
-        masterGroup.scale.setScalar(0.86);
+        masterGroup.position.set(0, 0.4, -0.6);
+        masterGroup.scale.setScalar(0.88);
       } else {
-        masterGroup.position.set(0, 0.4, -1.0);
+        masterGroup.position.set(0, 0.55, -1.1);
         masterGroup.scale.setScalar(0.75);
       }
     };
     updateGroupOffset(width);
     scene.add(masterGroup);
 
-    // 1. Inner Neural Core (faceted glowing wireframe + translucent solid shell)
-    const coreGeo = new THREE.IcosahedronGeometry(1.18, 1);
+    // 1. Inner Crimson & Cyan Neural Core
+    const coreGeo = new THREE.IcosahedronGeometry(1.16, 1);
     const coreWireMat = new THREE.MeshBasicMaterial({
-      color: 0x00d9ff,
+      color: 0xff2e4c,
       wireframe: true,
       transparent: true,
-      opacity: 0.36,
+      opacity: 0.42,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreWireMat);
     masterGroup.add(coreMesh);
 
     const innerCoreGeo = new THREE.OctahedronGeometry(0.72, 0);
     const innerCoreMat = new THREE.MeshBasicMaterial({
-      color: 0x5b8cff,
+      color: 0x00d9ff,
       wireframe: true,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.7,
     });
     const innerCoreMesh = new THREE.Mesh(innerCoreGeo, innerCoreMat);
     masterGroup.add(innerCoreMesh);
 
-    // 2. Orbital Telemetry Rings
+    // 2. Orbital Telemetry Rings (Crimson, Cyan, Electric Blue)
     const createOrbitRing = (
       radius: number,
       tube: number,
@@ -99,19 +98,19 @@ export const NeuralDataCore: React.FC<NeuralDataCoreProps> = ({ className = '' }
       return { ring, geo, mat };
     };
 
-    const ring1 = createOrbitRing(1.92, 0.008, 0x5b8cff, 0.45, Math.PI / 2.7, 0.35);
-    const ring2 = createOrbitRing(2.38, 0.006, 0x00d9ff, 0.3, -Math.PI / 3.2, -0.4);
-    const ring3 = createOrbitRing(2.85, 0.005, 0x9275ff, 0.22, Math.PI / 5, 0.85);
+    const ring1 = createOrbitRing(1.94, 0.009, 0x00d9ff, 0.52, Math.PI / 2.6, 0.35);
+    const ring2 = createOrbitRing(2.42, 0.007, 0xff2e4c, 0.44, -Math.PI / 3.1, -0.45);
+    const ring3 = createOrbitRing(2.92, 0.005, 0x5b8cff, 0.28, Math.PI / 5, 0.85);
 
-    // 3. Connected Neural Lattice (Fibonacci sphere nodes + proximity edges)
-    const nodeCount = isLowPower ? 38 : 68;
-    const nodeRadius = 2.18;
+    // 3. Connected Neural Lattice (Fibonacci sphere nodes + crimson/cyan synaptic edges)
+    const nodeCount = isLowPower ? 40 : 72;
+    const nodeRadius = 2.22;
     const nodePositions: THREE.Vector3[] = [];
     const nodeColors: number[] = [];
     const palette = [
-      new THREE.Color(0x5b8cff),
+      new THREE.Color(0xff2e4c),
       new THREE.Color(0x00d9ff),
-      new THREE.Color(0x9275ff),
+      new THREE.Color(0x5b8cff),
     ];
 
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -119,7 +118,7 @@ export const NeuralDataCore: React.FC<NeuralDataCoreProps> = ({ className = '' }
       const y = 1 - (i / (nodeCount - 1)) * 2;
       const r = Math.sqrt(1 - y * y);
       const theta = goldenAngle * i;
-      const jitter = 0.92 + ((i * 17) % 10) * 0.025;
+      const jitter = 0.92 + ((i * 17) % 10) * 0.024;
       const x = Math.cos(theta) * r * nodeRadius * jitter;
       const z = Math.sin(theta) * r * nodeRadius * jitter;
       nodePositions.push(new THREE.Vector3(x, y * nodeRadius * jitter, z));
@@ -140,20 +139,19 @@ export const NeuralDataCore: React.FC<NeuralDataCoreProps> = ({ className = '' }
     nodeGeo.setAttribute('color', new THREE.Float32BufferAttribute(nodeColors, 3));
 
     const nodeMat = new THREE.PointsMaterial({
-      size: isLowPower ? 0.085 : 0.075,
+      size: isLowPower ? 0.09 : 0.08,
       vertexColors: true,
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.95,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
     const nodePoints = new THREE.Points(nodeGeo, nodeMat);
     masterGroup.add(nodePoints);
 
-    // Connect nearby nodes
     const edgeCoords: number[] = [];
     const edgeColors: number[] = [];
-    const maxDist = isLowPower ? 1.25 : 1.12;
+    const maxDist = isLowPower ? 1.25 : 1.14;
 
     for (let i = 0; i < nodeCount; i++) {
       for (let j = i + 1; j < nodeCount; j++) {
@@ -169,9 +167,9 @@ export const NeuralDataCore: React.FC<NeuralDataCoreProps> = ({ className = '' }
           );
           const intensity = 1 - d / maxDist;
           edgeColors.push(
-            0.35 * intensity,
-            0.55 * intensity,
             1.0 * intensity,
+            0.18 * intensity,
+            0.3 * intensity,
             0.0,
             0.85 * intensity,
             1.0 * intensity
@@ -186,20 +184,20 @@ export const NeuralDataCore: React.FC<NeuralDataCoreProps> = ({ className = '' }
     const edgeMat = new THREE.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
-      opacity: 0.34,
+      opacity: 0.36,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
     const edgeLines = new THREE.LineSegments(edgeGeo, edgeMat);
     masterGroup.add(edgeLines);
 
-    // 4. Ambient Floating Data Particles across full hero space
-    const particleCount = isLowPower ? 140 : 320;
+    // 4. Ambient Data Particles
+    const particleCount = isLowPower ? 150 : 340;
     const pPositions = new Float32Array(particleCount * 3);
     const pColors = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
-      pPositions[i * 3] = (Math.random() - 0.5) * 14;
-      pPositions[i * 3 + 1] = (Math.random() - 0.5) * 9;
+      pPositions[i * 3] = (Math.random() - 0.5) * 15;
+      pPositions[i * 3 + 1] = (Math.random() - 0.5) * 10;
       pPositions[i * 3 + 2] = (Math.random() - 0.5) * 7 - 1.2;
 
       const c = palette[i % palette.length];
@@ -212,30 +210,26 @@ export const NeuralDataCore: React.FC<NeuralDataCoreProps> = ({ className = '' }
     particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
     particleGeo.setAttribute('color', new THREE.Float32BufferAttribute(pColors, 3));
     const particleMat = new THREE.PointsMaterial({
-      size: 0.036,
+      size: 0.04,
       vertexColors: true,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.62,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
     const particleField = new THREE.Points(particleGeo, particleMat);
     scene.add(particleField);
 
-    // Mouse parallax tracking
     const targetMouse = { x: 0, y: 0 };
     const currentMouse = { x: 0, y: 0 };
 
     const handleMouseMove = (e: MouseEvent) => {
       if (reducedMotion) return;
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = -(e.clientY / window.innerHeight) * 2 + 1;
-      targetMouse.x = nx;
-      targetMouse.y = ny;
+      targetMouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      targetMouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
     };
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
-    // Resize observer
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || window.innerWidth;
@@ -249,7 +243,6 @@ export const NeuralDataCore: React.FC<NeuralDataCoreProps> = ({ className = '' }
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
-    // Pause when out of viewport or tab hidden
     let isVisible = true;
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
@@ -272,26 +265,26 @@ export const NeuralDataCore: React.FC<NeuralDataCoreProps> = ({ className = '' }
       currentMouse.y += (targetMouse.y - currentMouse.y) * 0.045;
 
       if (!reducedMotion) {
-        coreMesh.rotation.y = elapsed * 0.22;
-        coreMesh.rotation.x = elapsed * 0.12;
+        coreMesh.rotation.y = elapsed * 0.24;
+        coreMesh.rotation.x = elapsed * 0.14;
 
-        innerCoreMesh.rotation.y = -elapsed * 0.35;
-        innerCoreMesh.rotation.z = elapsed * 0.18;
+        innerCoreMesh.rotation.y = -elapsed * 0.36;
+        innerCoreMesh.rotation.z = elapsed * 0.2;
 
-        ring1.ring.rotation.z = elapsed * 0.16;
-        ring2.ring.rotation.z = -elapsed * 0.12;
-        ring3.ring.rotation.z = elapsed * 0.09;
+        ring1.ring.rotation.z = elapsed * 0.18;
+        ring2.ring.rotation.z = -elapsed * 0.14;
+        ring3.ring.rotation.z = elapsed * 0.1;
 
-        nodePoints.rotation.y = elapsed * 0.08 + currentMouse.x * 0.35;
+        nodePoints.rotation.y = elapsed * 0.09 + currentMouse.x * 0.35;
         nodePoints.rotation.x = currentMouse.y * 0.25;
 
         edgeLines.rotation.y = nodePoints.rotation.y;
         edgeLines.rotation.x = nodePoints.rotation.x;
 
-        masterGroup.rotation.y = currentMouse.x * 0.22;
-        masterGroup.rotation.x = -currentMouse.y * 0.16;
+        masterGroup.rotation.y = currentMouse.x * 0.24;
+        masterGroup.rotation.x = -currentMouse.y * 0.18;
 
-        particleField.rotation.y = elapsed * 0.018 + currentMouse.x * 0.08;
+        particleField.rotation.y = elapsed * 0.02 + currentMouse.x * 0.08;
         particleField.rotation.x = currentMouse.y * 0.05;
       }
 
@@ -340,7 +333,7 @@ export const NeuralDataCore: React.FC<NeuralDataCoreProps> = ({ className = '' }
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
       >
-        <div className="absolute right-[8%] top-1/2 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-gradient-to-tr from-[#5B8CFF]/25 via-[#00D9FF]/15 to-[#9275FF]/25 blur-3xl" />
+        <div className="absolute left-1/2 top-1/3 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-[#FF2E4C]/30 via-[#00D9FF]/20 to-[#5B8CFF]/25 blur-3xl" />
       </div>
     );
   }

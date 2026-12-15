@@ -61,9 +61,9 @@ export const Navbar: React.FC = () => {
             }}
             className="group inline-flex items-center gap-3 focus:outline-none"
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#5B8CFF]/40 bg-[#101622]/90 font-display text-sm font-bold tracking-wider text-[#F5F7FF] transition-colors group-hover:border-[#00D9FF]">
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#FF2E4C]/45 bg-[#101622]/90 font-display text-sm font-bold tracking-wider text-[#F5F7FF] transition-colors group-hover:border-[#00D9FF]">
               MJ
-              <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#00D9FF] shadow-[0_0_8px_#00D9FF]" />
+              <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#FF2E4C] shadow-[0_0_8px_#FF2E4C]" />
             </span>
             <div className="hidden sm:block">
               <span className="block font-display text-sm font-semibold tracking-[0.14em] text-[#F5F7FF]">
