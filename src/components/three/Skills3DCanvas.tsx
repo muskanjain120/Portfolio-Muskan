@@ -12,10 +12,10 @@ export const Skills3DCanvas: React.FC<Skills3DCanvasProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const { reducedMotion, isLowPower } = useDeviceCapabilities();
   const [webglFailed, setWebglFailed] = useState(false);
-  const boostRef = useRef(0);
+  const pulseRef = useRef(0);
 
   useEffect(() => {
-    boostRef.current = 0.22;
+    pulseRef.current = 0.08;
   }, [activeTrigger]);
 
   useEffect(() => {
@@ -34,9 +34,9 @@ export const Skills3DCanvas: React.FC<Skills3DCanvasProps> = ({
       return;
     }
 
-    const width = container.clientWidth || 360;
-    const height = container.clientHeight || 420;
-    const dpr = Math.min(window.devicePixelRatio || 1, isLowPower ? 1.25 : 2);
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, isLowPower ? 1.25 : 1.75);
 
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height);
@@ -44,101 +44,96 @@ export const Skills3DCanvas: React.FC<Skills3DCanvasProps> = ({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0, 6.2);
+    const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 100);
+    camera.position.set(0, 0, 10);
 
-    // Subtle studio lighting for matte clay & charcoal 3D surfaces
-    const ambient = new THREE.AmbientLight(0xf6f3ec, 1.3);
-    scene.add(ambient);
+    const ambientGroup = new THREE.Group();
+    scene.add(ambientGroup);
 
-    const keyLight = new THREE.DirectionalLight(0xfff9ee, 1.8);
-    keyLight.position.set(4, 5, 6);
-    scene.add(keyLight);
+    // Subtle floating wireframe geometric silhouettes spread across the full background
+    const shapes: Array<{
+      mesh: THREE.Mesh;
+      geo: THREE.BufferGeometry;
+      mat: THREE.Material;
+      basePos: THREE.Vector3;
+      speed: number;
+      phase: number;
+    }> = [];
 
-    const rimLight = new THREE.DirectionalLight(0xa68b71, 1.1);
-    rimLight.position.set(-5, -3, 4);
-    scene.add(rimLight);
+    const shapeConfigs = [
+      { type: 'octa', pos: [-5.4, 2.5, -2.5], scale: 1.35, color: 0x6e7b68, opacity: 0.18 },
+      { type: 'tetra', pos: [5.6, 2.2, -3.0], scale: 1.4, color: 0xa68b71, opacity: 0.2 },
+      { type: 'icosa', pos: [-4.8, -2.6, -2.0], scale: 1.5, color: 0xa68b71, opacity: 0.16 },
+      { type: 'octa', pos: [5.2, -2.4, -2.6], scale: 1.25, color: 0x1e211c, opacity: 0.12 },
+      { type: 'torus', pos: [0.2, 3.2, -4.2], scale: 1.6, color: 0x6e7b68, opacity: 0.13 },
+    ];
 
-    const group = new THREE.Group();
-    scene.add(group);
+    shapeConfigs.forEach((cfg, idx) => {
+      let geo: THREE.BufferGeometry;
+      if (cfg.type === 'octa') {
+        geo = new THREE.OctahedronGeometry(cfg.scale, 0);
+      } else if (cfg.type === 'tetra') {
+        geo = new THREE.TetrahedronGeometry(cfg.scale, 0);
+      } else if (cfg.type === 'torus') {
+        geo = new THREE.TorusGeometry(cfg.scale, 0.03, 8, 64);
+      } else {
+        geo = new THREE.IcosahedronGeometry(cfg.scale, 0);
+      }
 
-    // 1. Matte Clay-Taupe Faceted Core
-    const outerGeo = new THREE.IcosahedronGeometry(1.38, 1);
-    const outerMat = new THREE.MeshStandardMaterial({
-      color: 0xa68b71,
-      roughness: 0.45,
-      metalness: 0.15,
-      flatShading: true,
+      const mat = new THREE.MeshBasicMaterial({
+        color: cfg.color,
+        wireframe: true,
+        transparent: true,
+        opacity: cfg.opacity,
+      });
+
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
+      ambientGroup.add(mesh);
+
+      shapes.push({
+        mesh,
+        geo,
+        mat,
+        basePos: new THREE.Vector3(cfg.pos[0], cfg.pos[1], cfg.pos[2]),
+        speed: 0.18 + idx * 0.05,
+        phase: idx * 1.4,
+      });
+    });
+
+    // Soft ambient floating particle motes across the entire Skills background
+    const particleCount = isLowPower ? 75 : 170;
+    const positions = new Float32Array(particleCount * 3);
+    const colors = new Float32Array(particleCount * 3);
+    const palette = [
+      new THREE.Color(0x6e7b68),
+      new THREE.Color(0xa68b71),
+      new THREE.Color(0x1e211c),
+    ];
+
+    for (let i = 0; i < particleCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 18;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 11;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 6 - 2;
+
+      const c = palette[i % palette.length];
+      colors[i * 3] = c.r;
+      colors[i * 3 + 1] = c.g;
+      colors[i * 3 + 2] = c.b;
+    }
+
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const pMat = new THREE.PointsMaterial({
+      size: 0.065,
+      vertexColors: true,
       transparent: true,
-      opacity: 0.88,
+      opacity: 0.34,
+      depthWrite: false,
     });
-    const outerMesh = new THREE.Mesh(outerGeo, outerMat);
-    group.add(outerMesh);
-
-    // 2. Deep Charcoal Architectural Wireframe Cage
-    const cageGeo = new THREE.IcosahedronGeometry(1.52, 1);
-    const cageMat = new THREE.MeshBasicMaterial({
-      color: 0x1e211c,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.55,
-    });
-    const cageMesh = new THREE.Mesh(cageGeo, cageMat);
-    group.add(cageMesh);
-
-    // 3. Inner Sage-Olive Octahedron
-    const innerGeo = new THREE.OctahedronGeometry(0.85, 0);
-    const innerMat = new THREE.MeshStandardMaterial({
-      color: 0x5c6956,
-      roughness: 0.3,
-      metalness: 0.25,
-      flatShading: true,
-    });
-    const innerMesh = new THREE.Mesh(innerGeo, innerMat);
-    group.add(innerMesh);
-
-    // 4. Orbital Rings (Charcoal + Linen-Cream)
-    const ringGeo1 = new THREE.TorusGeometry(2.05, 0.02, 12, 96);
-    const ringMat1 = new THREE.MeshBasicMaterial({
-      color: 0x1e211c,
-      transparent: true,
-      opacity: 0.45,
-    });
-    const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
-    ring1.rotation.set(Math.PI / 2.6, 0.4, 0);
-    group.add(ring1);
-
-    const ringGeo2 = new THREE.TorusGeometry(2.35, 0.014, 12, 96);
-    const ringMat2 = new THREE.MeshBasicMaterial({
-      color: 0xf6f3ec,
-      transparent: true,
-      opacity: 0.72,
-    });
-    const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
-    ring2.rotation.set(-Math.PI / 3.1, -0.5, 0);
-    group.add(ring2);
-
-    // 5. Orbiting Data Nodes (small spheres on the orbital path)
-    const nodeGeo = new THREE.SphereGeometry(0.085, 16, 16);
-    const nodeMatDark = new THREE.MeshStandardMaterial({
-      color: 0x1e211c,
-      roughness: 0.3,
-    });
-    const nodeMatCream = new THREE.MeshStandardMaterial({
-      color: 0xf6f3ec,
-      roughness: 0.25,
-    });
-    const nodes: THREE.Mesh[] = [];
-    const nodeAngles = [0, 1.3, 2.5, 3.8, 5.1];
-    nodeAngles.forEach((angle, idx) => {
-      const m = new THREE.Mesh(
-        nodeGeo,
-        idx % 2 === 0 ? nodeMatDark : nodeMatCream
-      );
-      m.position.set(Math.cos(angle) * 2.05, Math.sin(angle) * 0.8, Math.sin(angle) * 2.05);
-      group.add(m);
-      nodes.push(m);
-    });
+    const particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
 
     const targetMouse = { x: 0, y: 0 };
     const currentMouse = { x: 0, y: 0 };
@@ -152,8 +147,8 @@ export const Skills3DCanvas: React.FC<Skills3DCanvasProps> = ({
 
     const handleResize = () => {
       if (!container) return;
-      const w = container.clientWidth || 360;
-      const h = container.clientHeight || 420;
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || window.innerHeight;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -169,35 +164,23 @@ export const Skills3DCanvas: React.FC<Skills3DCanvasProps> = ({
       if (document.hidden) return;
 
       const elapsed = clock.getElapsedTime();
-      currentMouse.x += (targetMouse.x - currentMouse.x) * 0.05;
-      currentMouse.y += (targetMouse.y - currentMouse.y) * 0.05;
-      boostRef.current *= 0.94;
+      currentMouse.x += (targetMouse.x - currentMouse.x) * 0.035;
+      currentMouse.y += (targetMouse.y - currentMouse.y) * 0.035;
+      pulseRef.current *= 0.94;
 
       if (!reducedMotion) {
-        outerMesh.rotation.y += 0.005 + boostRef.current;
-        outerMesh.rotation.x = Math.sin(elapsed * 0.4) * 0.25;
-
-        cageMesh.rotation.y = outerMesh.rotation.y * 0.85;
-        cageMesh.rotation.x = -outerMesh.rotation.x * 0.7;
-
-        innerMesh.rotation.y -= 0.009 + boostRef.current * 0.7;
-        innerMesh.rotation.z = elapsed * 0.3;
-
-        ring1.rotation.z = elapsed * 0.24;
-        ring2.rotation.z = -elapsed * 0.18;
-
-        group.rotation.y = currentMouse.x * 0.35;
-        group.rotation.x = -currentMouse.y * 0.25;
-        group.position.y = Math.sin(elapsed * 1.4) * 0.08;
-
-        nodes.forEach((n, idx) => {
-          const a = nodeAngles[idx] + elapsed * 0.45;
-          n.position.set(
-            Math.cos(a) * 2.15,
-            Math.sin(a * 1.3) * 0.9,
-            Math.sin(a) * 2.15
-          );
+        shapes.forEach((s) => {
+          s.mesh.rotation.y += 0.002 + pulseRef.current * 0.2;
+          s.mesh.rotation.x += 0.0014;
+          s.mesh.position.y =
+            s.basePos.y + Math.sin(elapsed * s.speed + s.phase) * 0.25;
         });
+
+        ambientGroup.position.x = currentMouse.x * 0.35;
+        ambientGroup.position.y = currentMouse.y * 0.25;
+
+        particles.rotation.y = elapsed * 0.015 + currentMouse.x * 0.08;
+        particles.rotation.x = currentMouse.y * 0.05;
       }
 
       renderer.render(scene, camera);
@@ -213,19 +196,12 @@ export const Skills3DCanvas: React.FC<Skills3DCanvasProps> = ({
       cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', handleMouseMove);
       resizeObserver.disconnect();
-      outerGeo.dispose();
-      outerMat.dispose();
-      cageGeo.dispose();
-      cageMat.dispose();
-      innerGeo.dispose();
-      innerMat.dispose();
-      ringGeo1.dispose();
-      ringMat1.dispose();
-      ringGeo2.dispose();
-      ringMat2.dispose();
-      nodeGeo.dispose();
-      nodeMatDark.dispose();
-      nodeMatCream.dispose();
+      shapes.forEach((s) => {
+        s.geo.dispose();
+        s.mat.dispose();
+      });
+      pGeo.dispose();
+      pMat.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
@@ -233,13 +209,13 @@ export const Skills3DCanvas: React.FC<Skills3DCanvasProps> = ({
     };
   }, [reducedMotion, isLowPower]);
 
-  if (webglFailed) {
-    return (
-      <div className="flex h-full w-full items-center justify-center">
-        <div className="h-56 w-56 rounded-full border-4 border-[#1E211C]/30 bg-gradient-to-br from-[#A68B71] to-[#6E7B68] shadow-2xl" />
-      </div>
-    );
-  }
+  if (webglFailed) return null;
 
-  return <div ref={containerRef} className="h-full w-full" />;
+  return (
+    <div
+      ref={containerRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0"
+    />
+  );
 };

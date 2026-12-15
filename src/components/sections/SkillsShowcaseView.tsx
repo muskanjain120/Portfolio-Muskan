@@ -107,9 +107,12 @@ export const SkillsShowcaseView: React.FC<SkillsShowcaseViewProps> = ({
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[80] overflow-y-auto bg-[#F4F1EA] pt-16 text-[#1E211C] sm:pt-20"
         >
-          <div className="mx-auto w-full max-w-[1520px] px-4 py-5 sm:px-8 lg:px-12 lg:py-6">
-            {/* ==================== TOP NAV BAR (NEXORA-STYLE) ==================== */}
-            <header className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#1E211C]/10 bg-[#FAF8F3] px-5 py-3.5 shadow-[0_12px_34px_-18px_rgba(30,33,28,0.2)] sm:px-8">
+          {/* Full-Page Subtle 3D Ambient Geometric Background */}
+          <Skills3DCanvas activeTrigger={featuredCategory.id} />
+
+          <div className="relative z-10 mx-auto w-full max-w-[1520px] px-4 py-5 sm:px-8 lg:px-12 lg:py-6">
+            {/* ==================== SUB-NAV BAR (KEPT AS REQUESTED) ==================== */}
+            <header className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#1E211C]/10 bg-[#FAF8F3]/90 px-5 py-3.5 shadow-[0_12px_34px_-18px_rgba(30,33,28,0.2)] backdrop-blur-md sm:px-8">
               <div className="flex flex-wrap items-center gap-3 sm:gap-5">
                 <button
                   type="button"
@@ -168,27 +171,33 @@ export const SkillsShowcaseView: React.FC<SkillsShowcaseViewProps> = ({
               </div>
             </header>
 
-            {/* ==================== MAIN HERO STAGE (LINEN + SAGE OLIVE + 3D CENTER) ==================== */}
-            <div className="relative mt-5 overflow-hidden rounded-[2.2rem] border border-[#1E211C]/10 bg-[#FAF8F3] p-5 shadow-[0_24px_60px_-24px_rgba(30,33,28,0.18)] sm:p-8 lg:p-10">
-              {/* Split Headline Row Flanking the 3D Core */}
-              <div className="relative z-10 grid items-center gap-6 lg:grid-cols-12">
-                <div className="lg:col-span-4">
+            {/* ==================== MAIN HERO STAGE (NO CENTER SPHERE) ==================== */}
+            <div className="relative mt-5 overflow-hidden rounded-[2.2rem] border border-[#1E211C]/10 bg-[#FAF8F3]/90 p-5 shadow-[0_24px_60px_-24px_rgba(30,33,28,0.18)] backdrop-blur-md sm:p-8 lg:p-10">
+              {/* Split Headline Row */}
+              <div className="relative z-10 flex flex-wrap items-end justify-between gap-6">
+                <div>
                   <p className="font-display text-2xl font-semibold italic text-[#1E211C] sm:text-3xl">
                     Define Your
                   </p>
-                  <h1 className="font-poster text-6xl uppercase leading-[0.86] tracking-wide text-[#6E7B68] sm:text-7xl xl:text-[5.4rem]">
+                  <h1 className="font-poster text-6xl uppercase leading-[0.86] tracking-wide text-[#6E7B68] sm:text-7xl xl:text-[5.25rem]">
                     SKILLS
                   </h1>
                 </div>
 
-                <div className="hidden lg:col-span-4 lg:block" />
+                <div className="hidden flex-1 items-center justify-center px-6 lg:flex">
+                  <div className="h-px w-full bg-[#1E211C]/15" />
+                  <span className="mx-4 shrink-0 rounded-full border border-[#1E211C]/15 bg-[#F4F1EA] px-4 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-[#5A5F55]">
+                    {featuredCategory.title}
+                  </span>
+                  <div className="h-px w-full bg-[#1E211C]/15" />
+                </div>
 
-                <div className="flex items-start justify-between lg:col-span-4 lg:justify-end lg:text-right">
+                <div className="flex items-start justify-end text-right">
                   <div>
                     <p className="font-display text-2xl font-semibold italic text-[#1E211C] sm:text-3xl">
                       Master Every
                     </p>
-                    <p className="font-poster text-6xl uppercase leading-[0.86] tracking-wide text-[#A68B71] sm:text-7xl xl:text-[5.4rem]">
+                    <p className="font-poster text-6xl uppercase leading-[0.86] tracking-wide text-[#A68B71] sm:text-7xl xl:text-[5.25rem]">
                       STACK
                     </p>
                   </div>
@@ -197,20 +206,19 @@ export const SkillsShowcaseView: React.FC<SkillsShowcaseViewProps> = ({
               </div>
 
               {/* Sage-Olive Rounded Stage Panel */}
-              <div className="relative mt-6 rounded-[2rem] bg-[#85917E] p-6 text-[#FAF8F3] sm:p-8 lg:mt-4 lg:p-10">
+              <div className="relative mt-6 rounded-[2rem] bg-[#85917E] p-6 text-[#FAF8F3] sm:p-8 lg:p-10">
                 {/* Soft Overlapping Leaf/Oval Backdrop Shapes */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]"
                 >
-                  <div className="absolute left-1/2 top-1/2 h-44 w-72 -translate-x-1/2 -translate-y-1/2 -rotate-12 rounded-full bg-[#97A390]/50" />
-                  <div className="absolute left-[46%] top-[18%] h-32 w-56 rotate-12 rounded-full bg-[#97A390]/40" />
-                  <div className="absolute left-[44%] bottom-[12%] h-32 w-60 -rotate-6 rounded-full bg-[#97A390]/35" />
+                  <div className="absolute left-1/2 top-1/2 h-48 w-80 -translate-x-1/2 -translate-y-1/2 -rotate-12 rounded-full bg-[#97A390]/45" />
+                  <div className="absolute left-[38%] top-[16%] h-36 w-64 rotate-12 rounded-full bg-[#97A390]/35" />
                 </div>
 
                 <div className="relative z-20 grid items-center gap-8 lg:grid-cols-12">
                   {/* LEFT CONTENT BLOCK */}
-                  <div className="space-y-6 lg:col-span-4">
+                  <div className="space-y-6 lg:col-span-5">
                     <span className="inline-flex items-center gap-2 font-mono text-xs text-[#FAF8F3]/90">
                       <Sparkles className="h-3.5 w-3.5" />
                       <span>Technical Arsenal</span>
@@ -220,7 +228,7 @@ export const SkillsShowcaseView: React.FC<SkillsShowcaseViewProps> = ({
                       <h2 className="font-display text-3xl font-semibold leading-tight text-[#FAF8F3] sm:text-4xl">
                         Where Data Meets Precision
                       </h2>
-                      <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#FAF8F3]/85">
+                      <p className="mt-3 max-w-md text-sm leading-relaxed text-[#FAF8F3]/88">
                         A structured toolkit spanning Python, SQL, Hadoop,
                         Tableau, Power BI, and Scikit-learn to clean, model, and
                         explain complex datasets.
@@ -240,7 +248,7 @@ export const SkillsShowcaseView: React.FC<SkillsShowcaseViewProps> = ({
                       </button>
                     </div>
 
-                    {/* Sand-Cream Summary Pill (Echoing "Loved by 20K+" badge) */}
+                    {/* Sand-Cream Summary Pill */}
                     <div className="inline-flex items-center gap-3.5 rounded-2xl bg-[#E7DFD3] px-4 py-3 text-[#1E211C] shadow-md">
                       <div className="flex -space-x-2">
                         <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#E7DFD3] bg-[#6E7B68] font-mono text-[10px] font-bold text-white">
@@ -264,17 +272,38 @@ export const SkillsShowcaseView: React.FC<SkillsShowcaseViewProps> = ({
                     </div>
                   </div>
 
-                  {/* CENTER: INTERACTIVE 3D DATA SCULPTURE (NO PHOTO!) */}
-                  <div className="relative flex h-[320px] items-center justify-center sm:h-[380px] lg:col-span-4 lg:-mt-28 lg:h-[460px]">
-                    <Skills3DCanvas activeTrigger={featuredCategory.id} />
-                    <span className="pointer-events-none absolute bottom-1 rounded-full border border-[#FAF8F3]/35 bg-[#1E211C]/65 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#FAF8F3] backdrop-blur-md">
-                      Interactive 3D Core · Move Cursor
-                    </span>
+                  {/* MIDDLE: CLEAN DOMAIN SELECTOR LIST (REPLACES CENTER 3D BALL) */}
+                  <div className="grid gap-2.5 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-1">
+                    {categories.map((cat, idx) => {
+                      const Icon = DOMAIN_ICONS[cat.id] ?? Code2;
+                      const active = idx === featuredIndex;
+                      return (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          onClick={() => setFeaturedIndex(idx)}
+                          className={`flex items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all ${
+                            active
+                              ? 'border-[#FAF8F3] bg-[#1E211C] text-[#FAF8F3] shadow-lg'
+                              : 'border-[#FAF8F3]/25 bg-[#FAF8F3]/12 text-[#FAF8F3] hover:bg-[#FAF8F3]/22'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <Icon className="h-4 w-4 shrink-0 text-[#E7DFD3]" />
+                            <span className="font-display text-xs font-semibold">
+                              {cat.title}
+                            </span>
+                          </div>
+                          <span className="font-mono text-[10px] opacity-80">
+                            {cat.skills.length}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
 
                   {/* RIGHT: 3 DOMAIN HIGHLIGHTS + FEATURED CATEGORY CARD */}
                   <div className="space-y-5 lg:col-span-4">
-                    {/* Top 3 Capability Icons */}
                     <div className="grid grid-cols-3 gap-2 text-center">
                       {[
                         { icon: Database, label: 'ETL Pipelines' },
@@ -285,7 +314,7 @@ export const SkillsShowcaseView: React.FC<SkillsShowcaseViewProps> = ({
                         return (
                           <div
                             key={item.label}
-                            className="flex flex-col items-center gap-1.5 rounded-2xl bg-[#FAF8F3]/10 p-2.5 backdrop-blur-sm"
+                            className="flex flex-col items-center gap-1.5 rounded-2xl bg-[#FAF8F3]/12 p-2.5 backdrop-blur-sm"
                           >
                             <Icon className="h-5 w-5 text-[#FAF8F3]" />
                             <span className="text-[11px] font-medium leading-tight text-[#FAF8F3]">
@@ -296,7 +325,6 @@ export const SkillsShowcaseView: React.FC<SkillsShowcaseViewProps> = ({
                       })}
                     </div>
 
-                    {/* Featured Domain Card (Echoing "Featured Look" card with right arrow) */}
                     <div className="relative rounded-3xl bg-[#FAF8F3] p-5 text-[#1E211C] shadow-xl">
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6E7B68]">
@@ -353,8 +381,7 @@ export const SkillsShowcaseView: React.FC<SkillsShowcaseViewProps> = ({
 
             {/* ==================== BELOW STAGE: FULL INTERACTIVE MATRIX & WORKFLOW ==================== */}
             <div className="mt-6 grid gap-5 lg:grid-cols-12">
-              {/* Left Info Card (Echoing "Express Yourself / Our Mission" bottom panels) */}
-              <div className="flex flex-col justify-between rounded-[2rem] border border-[#1E211C]/10 bg-[#E7DFD3] p-6 lg:col-span-4">
+              <div className="flex flex-col justify-between rounded-[2rem] border border-[#1E211C]/10 bg-[#E7DFD3]/92 p-6 backdrop-blur-sm lg:col-span-4">
                 <div>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#6E7B68]">
                     <Cpu className="h-3.5 w-3.5" />
@@ -370,7 +397,6 @@ export const SkillsShowcaseView: React.FC<SkillsShowcaseViewProps> = ({
                   </p>
                 </div>
 
-                {/* Mobile Search Input */}
                 <div className="relative mt-5 sm:hidden">
                   <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6E7B68]" />
                   <input
@@ -399,7 +425,6 @@ export const SkillsShowcaseView: React.FC<SkillsShowcaseViewProps> = ({
                 </div>
               </div>
 
-              {/* Right 6-Category Complete Matrix */}
               <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8 xl:grid-cols-3">
                 {filteredCategories.map((cat) => {
                   const Icon = DOMAIN_ICONS[cat.id] ?? Code2;
