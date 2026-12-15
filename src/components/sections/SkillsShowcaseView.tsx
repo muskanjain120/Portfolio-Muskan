@@ -105,9 +105,9 @@ export const SkillsShowcaseView: React.FC<SkillsShowcaseViewProps> = ({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[80] overflow-y-auto bg-[#F4F1EA] text-[#1E211C]"
+          className="fixed inset-0 z-[80] overflow-y-auto bg-[#F4F1EA] pt-16 text-[#1E211C] sm:pt-20"
         >
-          <div className="mx-auto w-full max-w-[1520px] px-4 py-6 sm:px-8 lg:px-12 lg:py-8">
+          <div className="mx-auto w-full max-w-[1520px] px-4 py-5 sm:px-8 lg:px-12 lg:py-6">
             {/* ==================== TOP NAV BAR (NEXORA-STYLE) ==================== */}
             <header className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#1E211C]/10 bg-[#FAF8F3] px-5 py-3.5 shadow-[0_12px_34px_-18px_rgba(30,33,28,0.2)] sm:px-8">
               <div className="flex flex-wrap items-center gap-3 sm:gap-5">

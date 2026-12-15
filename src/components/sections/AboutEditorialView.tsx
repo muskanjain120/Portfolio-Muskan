@@ -89,7 +89,7 @@ export const AboutEditorialView: React.FC<AboutEditorialViewProps> = ({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[80] overflow-y-auto bg-[#EAE7DF] text-[#161719]"
+          className="fixed inset-0 z-[80] overflow-y-auto bg-[#EAE7DF] pt-16 text-[#161719] sm:pt-20"
         >
           {/* Subtle Seigaiha (Japanese Wave) Watermark Pattern */}
           <div
@@ -117,7 +117,7 @@ export const AboutEditorialView: React.FC<AboutEditorialViewProps> = ({
           <svg
             aria-hidden="true"
             viewBox="0 0 180 180"
-            className="pointer-events-none fixed left-0 top-0 h-28 w-28 text-[#161719] opacity-90 sm:h-36 sm:w-36"
+            className="pointer-events-none fixed left-0 top-16 h-24 w-24 text-[#161719] opacity-90 sm:top-[4.25rem] sm:h-32 sm:w-32"
           >
             <path
               d="M0,0 L160,0 C120,16 105,36 86,58 C70,76 42,84 22,108 C10,122 4,142 0,160 Z"
@@ -148,13 +148,13 @@ export const AboutEditorialView: React.FC<AboutEditorialViewProps> = ({
 
           {/* Main Full-Width Paper Canvas Container */}
           <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1600px] flex-col justify-between px-5 py-6 sm:px-10 lg:px-16 lg:py-8">
-            {/* ==================== TOP EDITORIAL BAR ==================== */}
-            <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#161719]/20 pb-4">
-              <div className="flex items-center gap-4 pl-14 sm:pl-24">
+            {/* ==================== TOP EDITORIAL SUB-BAR ==================== */}
+            <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#161719]/15 bg-white/55 px-5 py-3 backdrop-blur-md">
+              <div className="flex items-center gap-4">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#161719]/30 bg-white/70 px-4 py-1.5 font-mono text-xs font-semibold text-[#161719] transition-all hover:bg-[#161719] hover:text-[#EAE7DF]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#161719]/30 bg-[#EAE7DF] px-4 py-1.5 font-mono text-xs font-semibold text-[#161719] transition-all hover:bg-[#161719] hover:text-[#EAE7DF]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>Back to Home</span>
@@ -186,7 +186,7 @@ export const AboutEditorialView: React.FC<AboutEditorialViewProps> = ({
                       onClick={() => setActiveTab(tab.id)}
                       className={`px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.16em] transition-all ${
                         active
-                          ? 'bg-[#161719] text-[#EAE7DF]'
+                          ? 'rounded-full bg-[#161719] text-[#EAE7DF]'
                           : 'text-[#5A5C5E] hover:text-[#161719]'
                       }`}
                     >

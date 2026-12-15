@@ -20,7 +20,13 @@ export function App() {
   const [aboutEditorialOpen, setAboutEditorialOpen] = useState(false);
   const [skillsShowcaseOpen, setSkillsShowcaseOpen] = useState(false);
 
-  const handleNavigateFromOverlay = (sectionId: string) => {
+  const activeView: 'home' | 'about' | 'skills' = aboutEditorialOpen
+    ? 'about'
+    : skillsShowcaseOpen
+      ? 'skills'
+      : 'home';
+
+  const handleNavigateHomeSection = (sectionId: string) => {
     setAboutEditorialOpen(false);
     setSkillsShowcaseOpen(false);
     setTimeout(() => {
@@ -37,6 +43,7 @@ export function App() {
         <ScrollProgress />
         <CustomCursor />
         <Navbar
+          activeView={activeView}
           onOpenAbout={() => {
             setSkillsShowcaseOpen(false);
             setAboutEditorialOpen(true);
@@ -45,6 +52,7 @@ export function App() {
             setAboutEditorialOpen(false);
             setSkillsShowcaseOpen(true);
           }}
+          onNavigateHomeSection={handleNavigateHomeSection}
         />
         <main>
           <HeroSection
@@ -77,13 +85,13 @@ export function App() {
         <AboutEditorialView
           isOpen={aboutEditorialOpen}
           onClose={() => setAboutEditorialOpen(false)}
-          onNavigateHomeSection={handleNavigateFromOverlay}
+          onNavigateHomeSection={handleNavigateHomeSection}
         />
 
         <SkillsShowcaseView
           isOpen={skillsShowcaseOpen}
           onClose={() => setSkillsShowcaseOpen(false)}
-          onNavigateHomeSection={handleNavigateFromOverlay}
+          onNavigateHomeSection={handleNavigateHomeSection}
         />
       </div>
     </MotionConfig>

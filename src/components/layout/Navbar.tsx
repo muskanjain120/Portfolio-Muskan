@@ -6,19 +6,25 @@ import { useActiveSection } from '../../hooks/useActiveSection';
 import { MagneticButton } from '../ui/MagneticButton';
 
 interface NavbarProps {
+  activeView: 'home' | 'about' | 'skills';
   onOpenAbout: () => void;
   onOpenSkills: () => void;
+  onNavigateHomeSection: (sectionId: string) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
+  activeView,
   onOpenAbout,
   onOpenSkills,
+  onNavigateHomeSection,
 }) => {
   const sectionIds = useMemo(
     () => PORTFOLIO_DATA.navigation.map((item) => item.id),
     []
   );
-  const activeSection = useActiveSection(sectionIds, 'home');
+  const scrolledSection = useActiveSection(sectionIds, 'home');
+  const activeSection = activeView === 'home' ? scrolledSection : activeView;
+
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -32,11 +38,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   useEffect(() => {
+    if (activeView !== 'home') return;
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, activeView]);
 
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
@@ -48,18 +55,17 @@ export const Navbar: React.FC<NavbarProps> = ({
       onOpenSkills();
       return;
     }
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    onNavigateHomeSection(id);
   };
+
+  const solidHeader = scrolled || activeView !== 'home';
 
   return (
     <>
       <header
-        className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'border-b border-[#F2C968]/15 bg-[#14120B]/82 py-3 backdrop-blur-xl shadow-[0_12px_40px_-16px_rgba(0,0,0,0.85)]'
+        className={`fixed left-0 right-0 top-0 z-[95] transition-all duration-300 ${
+          solidHeader
+            ? 'border-b border-[#F2C968]/20 bg-[#14120B]/92 py-3 backdrop-blur-xl shadow-[0_12px_40px_-16px_rgba(0,0,0,0.85)]'
             : 'bg-transparent py-4'
         }`}
       >
@@ -90,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-1 rounded-full border border-[#F2C968]/20 bg-[#1E1A0F]/75 p-1.5 backdrop-blur-xl lg:flex"
+            className="hidden items-center gap-1 rounded-full border border-[#F2C968]/20 bg-[#1E1A0F]/80 p-1.5 backdrop-blur-xl lg:flex"
           >
             {PORTFOLIO_DATA.navigation.map((item) => {
               const isActive = activeSection === item.id;
@@ -104,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors duration-200 ${
                     isActive
-                      ? 'text-[#14120B] font-semibold'
+                      ? 'font-semibold text-[#14120B]'
                       : 'text-[#C4B99D] hover:text-[#FAF3E0]'
                   }`}
                 >
@@ -157,7 +163,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-[#14120B]/95 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-[92] bg-[#14120B]/95 backdrop-blur-2xl lg:hidden"
           >
             <div className="flex h-full flex-col justify-between px-6 pb-10 pt-24">
               <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
