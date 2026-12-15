@@ -1,472 +1,540 @@
 import React, { useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
-  ArrowUpRight,
-  BarChart3,
-  BrainCircuit,
-  Database,
+  ChevronLeft,
+  ChevronRight,
   Download,
-  Layers,
+  Github,
+  Linkedin,
+  Mail,
   Sparkles,
-  Terminal,
 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../../data/portfolio';
 import { NeuralDataCore } from '../three/NeuralDataCore';
 import { MagneticButton } from '../ui/MagneticButton';
 
-interface StripNode {
-  code: string;
-  label: string;
-  sub: string;
-  target: string;
-  accent: string;
-}
-
-interface ArcDomainCard {
+interface ShowcaseCard {
   id: string;
-  tag: string;
+  badge: string;
   title: string;
   metric: string;
+  summary: string;
   target: string;
-  icon: React.ElementType;
-  tiltDeg: number;
-  offsetY: number;
-  gradient: string;
+  bgClass: string;
 }
 
-const LEFT_FILMSTRIP: StripNode[] = [
+const SHOWCASE_CARDS: ShowcaseCard[] = [
   {
-    code: '01',
-    label: 'DATA ANALYTICS',
-    sub: 'EDA · SQL · ETL',
-    target: 'skills',
-    accent: '#00D9FF',
-  },
-  {
-    code: '02',
-    label: 'RESOLVE AI',
-    sub: '~97% NLP Triage',
-    target: 'projects',
-    accent: '#FF2E4C',
-  },
-  {
-    code: '03',
-    label: 'E-WASTE ML',
-    sub: '89%+ Random Forest',
-    target: 'projects',
-    accent: '#5B8CFF',
-  },
-  {
-    code: '04',
-    label: 'EXPERIENCE',
-    sub: 'Codec · AICTE',
+    id: 'eda',
+    badge: 'EDUNET · AICTE',
+    title: 'Environmental EDA',
+    metric: 'Jun – Jul 2025',
+    summary: 'Multi-feature cleansing, missing-value handling & feature engineering.',
     target: 'experience',
-    accent: '#00D9FF',
+    bgClass: 'from-[#2F3E37] via-[#1C2722] to-[#121611]',
   },
   {
-    code: '05',
-    label: 'BIG DATA & BI',
-    sub: 'Hadoop · Power BI',
+    id: 'codec',
+    badge: 'CODEC TECH',
+    title: 'REST & ETL Streams',
+    metric: 'Jul – Oct 2025',
+    summary: 'Real-time user interaction ETL pipelines and API interoperability.',
+    target: 'experience',
+    bgClass: 'from-[#3D2E42] via-[#241B29] to-[#141117]',
+  },
+  {
+    id: 'resolve-ai',
+    badge: 'FEATURED · 2024',
+    title: 'ResolveAI Agentic LLM',
+    metric: '~97% Accuracy',
+    summary: 'Tokenisation, TF-IDF & indexed retrieval across 8+ ticket classes.',
+    target: 'projects',
+    bgClass: 'from-[#8D6820] via-[#4D3A13] to-[#231B0A]',
+  },
+  {
+    id: 'ewaste',
+    badge: 'ML MODEL · 2024',
+    title: 'E-Waste Classifier',
+    metric: '89%+ Accuracy',
+    summary: 'Random Forest sustainability analytics with Matplotlib & Seaborn.',
+    target: 'projects',
+    bgClass: 'from-[#1C494E] via-[#122D32] to-[#0D1A1C]',
+  },
+  {
+    id: 'bi-bigdata',
+    badge: 'STACK · BI',
+    title: 'Hadoop & Power BI',
+    metric: 'HDFS · Hive · Tableau',
+    summary: 'Big Data ecosystems paired with executive BI visual storytelling.',
     target: 'skills',
-    accent: '#9275FF',
+    bgClass: 'from-[#424D2A] via-[#272F19] to-[#14170D]',
   },
 ];
 
-const CURVED_ARC_CARDS: ArcDomainCard[] = [
-  {
-    id: 'python-sql',
-    tag: 'CORE',
-    title: 'Python & SQL',
-    metric: 'Pandas · NumPy · MySQL',
-    target: 'skills',
-    icon: Terminal,
-    tiltDeg: 18,
-    offsetY: 22,
-    gradient: 'from-[#FF2E4C]/30 via-[#101622]/90 to-[#080B12]',
-  },
-  {
-    id: 'etl-apis',
-    tag: 'INTERNSHIP',
-    title: 'REST & ETL Streams',
-    metric: 'Codec Technologies',
-    target: 'experience',
-    icon: Database,
-    tiltDeg: 9,
-    offsetY: 8,
-    gradient: 'from-[#5B8CFF]/28 via-[#101622]/90 to-[#080B12]',
-  },
-  {
-    id: 'resolveai-card',
-    tag: 'PROJECT 01',
-    title: 'ResolveAI Agentic LLM',
-    metric: '~97% Accuracy · 8+ Classes',
-    target: 'projects',
-    icon: BrainCircuit,
-    tiltDeg: 0,
-    offsetY: 0,
-    gradient: 'from-[#00D9FF]/28 via-[#101622]/95 to-[#FF2E4C]/18',
-  },
-  {
-    id: 'ewaste-card',
-    tag: 'PROJECT 02',
-    title: 'E-Waste Sustainability',
-    metric: '89%+ Random Forest',
-    target: 'projects',
-    icon: Layers,
-    tiltDeg: -9,
-    offsetY: 8,
-    gradient: 'from-[#9275FF]/28 via-[#101622]/90 to-[#080B12]',
-  },
-  {
-    id: 'bi-viz',
-    tag: 'INSIGHTS',
-    title: 'Tableau & Power BI',
-    metric: 'Visual Storytelling',
-    target: 'skills',
-    icon: BarChart3,
-    tiltDeg: -18,
-    offsetY: 22,
-    gradient: 'from-[#00D9FF]/24 via-[#101622]/90 to-[#080B12]',
-  },
+const TOOL_DOCK = [
+  { label: 'Python', short: 'Py', bg: 'from-[#3776AB] to-[#FFD43B]', text: 'text-[#0E131A]' },
+  { label: 'SQL / MySQL', short: 'SQL', bg: 'from-[#00758F] to-[#4ECDC4]', text: 'text-white' },
+  { label: 'Pandas', short: 'Pd', bg: 'from-[#150458] to-[#E70488]', text: 'text-white' },
+  { label: 'Scikit-learn', short: 'ML', bg: 'from-[#F7931E] to-[#3499CD]', text: 'text-white' },
+  { label: 'Power BI', short: 'BI', bg: 'from-[#F2C811] to-[#C88A00]', text: 'text-[#14120B]' },
+  { label: 'Tableau', short: 'Tb', bg: 'from-[#1F4E79] to-[#E97627]', text: 'text-white' },
 ];
+
+const PixelGhostBadge: React.FC<{ flip?: boolean }> = ({ flip = false }) => (
+  <svg
+    viewBox="0 0 16 16"
+    className={`h-11 w-11 drop-shadow-[0_4px_10px_rgba(0,0,0,0.45)] ${
+      flip ? '-scale-x-100' : ''
+    }`}
+    shapeRendering="crispEdges"
+    aria-hidden="true"
+  >
+    {/* Little wizard/data hat */}
+    <rect x="6" y="1" width="4" height="1" fill="#1E1A0F" />
+    <rect x="5" y="2" width="6" height="2" fill="#2A2416" />
+    <rect x="3" y="4" width="10" height="1" fill="#D4A237" />
+    {/* Pixel sprite body */}
+    <rect x="4" y="5" width="8" height="7" fill="#FAF3E0" />
+    <rect x="3" y="6" width="1" height="5" fill="#FAF3E0" />
+    <rect x="12" y="6" width="1" height="5" fill="#FAF3E0" />
+    <rect x="4" y="12" width="2" height="2" fill="#FAF3E0" />
+    <rect x="7" y="12" width="2" height="1" fill="#FAF3E0" />
+    <rect x="10" y="12" width="2" height="2" fill="#FAF3E0" />
+    {/* Eyes */}
+    <rect x="5" y="7" width="2" height="2" fill="#14120B" />
+    <rect x="9" y="7" width="2" height="2" fill="#14120B" />
+  </svg>
+);
 
 export const HeroSection: React.FC = () => {
-  const [activeStrip, setActiveStrip] = useState<string>('02');
-  const [hoveredArcCard, setHoveredArcCard] = useState<string | null>(null);
-  const { scrollY } = useScroll();
-  const stageY = useTransform(scrollY, [0, 650], [0, 56]);
-  const stageOpacity = useTransform(scrollY, [0, 580], [1, 0.3]);
+  const [activeCardIndex, setActiveCardIndex] = useState<number>(2);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  // 100-cell matrix representing ~97% ResolveAI classification accuracy (inspired by reference dot-grid HUD)
-  const matrixCells = Array.from({ length: 100 }, (_, i) => i < 97);
+  const handlePrev = () => {
+    setActiveCardIndex((prev) =>
+      prev === 0 ? SHOWCASE_CARDS.length - 1 : prev - 1
+    );
+  };
+
+  const handleNext = () => {
+    setActiveCardIndex((prev) =>
+      prev === SHOWCASE_CARDS.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  const highlights = [
+    'Full Stack Development Intern — Codec Technologies (Jul 2025 – Oct 2025)',
+    'AI & Machine Learning Intern — Edunet Foundation – AICTE (Jun 2025 – Jul 2025)',
+    'ResolveAI – Agentic LLM Customer Support System (~97% Accuracy · 8+ Classes)',
+    'E-Waste Classification – ML Sustainability Model (89%+ Predictive Accuracy)',
+    'B.Tech – AI, Machine Learning & Deep Learning, TMU (Aug 2023 – Present)',
+    'Generative AI (Infosys Springboard) · Big Data for Beginners (IBM)',
+    'Mock Offer Letter – TMU Placement Drive (₹4 LPA) · Internal Hackathon – TMU',
+  ];
 
   return (
     <section
       id="home"
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#07090F] pt-24 pb-12"
+      className="relative overflow-hidden bg-[#14120B] pt-24 pb-16 sm:pt-28 sm:pb-20"
     >
-      {/* Moodboard-Inspired Crimson + Obsidian + Electric Cyan Atmosphere */}
+      {/* Warm Golden Sunlight & Botanical Shadow Atmosphere */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {/* Dramatic upper crimson-scarlet glow (Persona / Cyber-Editorial backdrop) */}
-        <div className="absolute left-1/2 top-[-8%] h-[580px] w-[960px] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#FF2E4C]/34 via-[#B8132F]/22 to-transparent blur-[120px]" />
-        {/* Side cyan & electric blue counter-rim lighting */}
-        <div className="absolute -left-24 top-[22%] h-[420px] w-[420px] rounded-full bg-[#00D9FF]/14 blur-[130px]" />
-        <div className="absolute -right-20 top-[18%] h-[460px] w-[460px] rounded-full bg-[#5B8CFF]/16 blur-[130px]" />
-        {/* Diagonal editorial slash planes */}
-        <div className="absolute left-[10%] top-0 h-[72%] w-[36%] -skew-x-12 bg-gradient-to-b from-[#FF2E4C]/[0.08] via-[#FF2E4C]/[0.02] to-transparent" />
-        <div className="bg-architectural-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_38%,transparent_82%)]" />
+        <div className="bg-sunlight-shadows absolute inset-0 opacity-95" />
+        <div className="absolute left-1/2 top-0 h-[440px] w-[780px] -translate-x-1/2 rounded-full bg-[#D4A237]/20 blur-[120px]" />
+        <div className="bg-architectural-grid absolute inset-0 opacity-35" />
       </div>
 
-      {/* 3D Neural Data Core */}
+      {/* Subtle Golden Ambient 3D Particles */}
       <NeuralDataCore />
 
-      {/* Bottom fade into #080B12 for seamless continuity into About Me */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#080B12] via-[#080B12]/70 to-transparent"
-      />
-
-      {/* Top & Center Main Interactive Stage */}
-      <motion.div
-        style={{ y: stageY, opacity: stageOpacity }}
-        className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-4 sm:px-8"
-      >
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          {/* LEFT: Tilted Angled Filmstrip Rail (Inspired by Top-Left Reference UI) */}
-          <motion.div
-            initial={{ opacity: 0, x: -32 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden lg:col-span-3 lg:flex lg:flex-col lg:gap-2.5"
-          >
-            <div className="mb-1 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-[#FF2E4C]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF2E4C]" />
-              <span>Select Module</span>
+      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
+        {/* ==================== 1. TOP GOLDEN HEADER CHASSIS ==================== */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mx-auto max-w-3xl"
+        >
+          {/* Upper Mustang-Gold Header Plate */}
+          <div className="relative mx-auto flex h-24 items-center justify-between rounded-t-[2.2rem] rounded-b-[1.5rem] border border-[#F2C968]/40 bg-gradient-to-b from-[#E5B64B] via-[#D4A237] to-[#B78420] px-5 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.75)] sm:h-28 sm:px-8">
+            {/* Left Cutout Pill + Metallic Oval Carabiner Ring + Monogram Tag */}
+            <div className="relative flex items-center">
+              <div className="h-8 w-24 rounded-full bg-[#1B170D] shadow-inner sm:h-9 sm:w-32" />
+              {/* Hanging silver oval ring */}
+              <div className="absolute left-3 top-2 flex flex-col items-center">
+                <div className="h-14 w-9 rounded-full border-[5px] border-[#E4DEC9] shadow-[0_6px_14px_rgba(0,0,0,0.45)] sm:h-16 sm:w-10" />
+                <div className="-mt-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#D4A237]/60 bg-[#1B170D] font-serif-editorial text-xs font-bold text-[#F2C968] shadow-lg">
+                  MJ
+                </div>
+              </div>
             </div>
 
-            <div className="flex flex-col gap-2.5 [transform:perspective(900px)_rotateY(8deg)]">
-              {LEFT_FILMSTRIP.map((item) => {
-                const isActive = activeStrip === item.code;
-                return (
-                  <button
-                    key={item.code}
-                    type="button"
-                    onMouseEnter={() => setActiveStrip(item.code)}
-                    onClick={() => {
-                      setActiveStrip(item.code);
-                      scrollToSection(item.target);
-                    }}
-                    className={`group relative flex items-center justify-between overflow-hidden rounded-xl border px-4 py-3 text-left backdrop-blur-xl transition-all duration-300 ${
-                      isActive
-                        ? 'translate-x-2 border-[#00D9FF] bg-[#080B12]/90 shadow-[0_0_24px_rgba(0,217,255,0.26)]'
-                        : 'border-white/10 bg-[#080B12]/70 hover:translate-x-1 hover:border-[#FF2E4C]/55'
+            {/* Right Quick Label Links (Desktop) */}
+            <div className="hidden items-center gap-5 font-sans text-xs font-semibold text-[#1B170D]/85 sm:flex">
+              <button
+                type="button"
+                onClick={() => scrollToSection('about')}
+                className="transition-opacity hover:opacity-65"
+              >
+                About
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('projects')}
+                className="transition-opacity hover:opacity-65"
+              >
+                Portfolio
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('experience')}
+                className="transition-opacity hover:opacity-65"
+              >
+                Stories
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('contact')}
+                className="transition-opacity hover:opacity-65"
+              >
+                Connect
+              </button>
+            </div>
+          </div>
+
+          {/* Center Circular Portrait Breaking Out Over the Header & Main Chassis */}
+          <div className="pointer-events-none absolute left-1/2 top-2 z-30 -translate-x-1/2 sm:top-1">
+            <div className="relative h-28 w-28 sm:h-36 sm:w-36">
+              {/* Curved golden outer arc (C-arc right side) */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-2.5 rounded-full border-[5px] border-transparent border-r-[#E5B64B] border-t-[#E5B64B]/80 rotate-12"
+              />
+              <div className="h-full w-full overflow-hidden rounded-full border-[3px] border-[#FAF3E0]/85 bg-[#1B170D] shadow-[0_14px_30px_rgba(0,0,0,0.65)]">
+                <img
+                  src={PORTFOLIO_DATA.identity.portraitPath}
+                  alt="Muskan Jain"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* ==================== 2. MAIN CONSOLE GLASS CHASSIS ==================== */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mx-auto -mt-4 max-w-3xl rounded-[2.2rem] border border-[#F2C968]/35 bg-gradient-to-b from-[#695626]/75 via-[#493B19]/85 to-[#332910]/92 px-6 pb-10 pt-16 shadow-[0_30px_70px_-16px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:-mt-5 sm:px-12 sm:pt-20"
+        >
+          {/* Left & Right Vertical Pill Console Handles */}
+          <div
+            aria-hidden="true"
+            className="absolute left-3 top-1/2 hidden h-32 w-2.5 -translate-y-1/2 rounded-full bg-gradient-to-b from-[#F2C968] via-[#D4A237] to-[#8E6C24] opacity-85 shadow-[0_0_12px_rgba(212,162,55,0.45)] sm:block"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute right-3 top-1/2 hidden h-32 w-2.5 -translate-y-1/2 rounded-full bg-gradient-to-b from-[#F2C968] via-[#D4A237] to-[#8E6C24] opacity-85 shadow-[0_0_12px_rgba(212,162,55,0.45)] sm:block"
+          />
+
+          {/* Top Row inside Console: Retro Pixel LOADING Bar + Greeting */}
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-0.5 rounded-sm border border-[#FAF3E0]/75 bg-[#1B170D]/60 p-0.5">
+                {Array.from({ length: 10 }).map((_, i) => (
+                  <span
+                    key={i}
+                    className={`h-2.5 w-2 ${
+                      i < 8 ? 'bg-[#FAF3E0]' : 'bg-[#FAF3E0]/20'
                     }`}
-                  >
-                    <span
-                      className="absolute inset-y-0 left-0 w-1 transition-all"
-                      style={{
-                        backgroundColor: isActive ? '#00D9FF' : item.accent,
-                        opacity: isActive ? 1 : 0.45,
-                      }}
-                    />
-                    <div className="pl-2">
-                      <p className="font-mono text-[10px] tracking-[0.18em] text-[#A0A9BA]">
-                        {item.code} //
-                      </p>
-                      <p className="font-display text-xs font-bold tracking-wider text-[#F5F7FF]">
-                        {item.label}
-                      </p>
-                      <p className="text-[11px] text-[#A0A9BA]">{item.sub}</p>
-                    </div>
-                    <ArrowUpRight
-                      className={`h-4 w-4 transition-transform ${
-                        isActive
-                          ? 'text-[#00D9FF] translate-x-0.5 -translate-y-0.5'
-                          : 'text-[#A0A9BA]/60 group-hover:text-[#F5F7FF]'
-                      }`}
-                    />
-                  </button>
-                );
-              })}
+                  />
+                ))}
+              </div>
+              <p className="font-pixel text-[10px] tracking-[0.22em] text-[#FAF3E0]/90">
+                LOADING
+              </p>
             </div>
-          </motion.div>
 
-          {/* CENTER: Focal Hero Identity & Kinetic Headline */}
-          <div className="text-center lg:col-span-5 lg:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#FF2E4C]/45 bg-[#080B12]/80 px-4 py-1.5 backdrop-blur-xl"
-            >
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#FF2E4C] shadow-[0_0_10px_#FF2E4C]" />
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#F5F7FF]">
-                {PORTFOLIO_DATA.identity.heroRole}
+            <div className="text-right text-[11px] leading-tight text-[#FAF3E0]/85">
+              <p className="font-medium">Hello Data World</p>
+              <p className="text-[#F2C968]">Welcome to my space</p>
+            </div>
+          </div>
+
+          {/* Center Mixed Display Headline: "Port" (Serif) + "folio" (Pixel) */}
+          <div className="relative mt-6 flex flex-col items-center text-center">
+            <div className="relative inline-flex items-baseline">
+              <h1 className="flex flex-wrap items-baseline justify-center leading-none">
+                <span className="font-serif-editorial text-5xl font-bold tracking-tight text-[#FAF3E0] drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)] sm:text-7xl">
+                  Port
+                </span>
+                <span className="font-pixel text-4xl font-bold tracking-tight text-[#FAF3E0] drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)] sm:text-6xl">
+                  folio
+                </span>
+              </h1>
+
+              {/* Pixel Companion sitting on top-right of "folio" */}
+              <div className="absolute -right-5 -top-7 sm:-right-7 sm:-top-8">
+                <PixelGhostBadge />
+              </div>
+            </div>
+
+            <p className="mt-2 font-pixel text-[11px] tracking-[0.14em] text-[#F2C968] sm:text-xs">
+              AI &amp; ML Edition 2025 ←
+            </p>
+
+            {/* Concise Intro */}
+            <p className="mt-5 max-w-xl text-xs leading-relaxed text-[#FAF3E0]/88 sm:text-sm">
+              {PORTFOLIO_DATA.identity.professionalSummary}
+            </p>
+
+            {/* Core Headline & Tagline */}
+            <p className="mt-3 font-display text-sm font-semibold text-[#F2C968] sm:text-base">
+              {PORTFOLIO_DATA.identity.heroHeadline}
+            </p>
+
+            {/* Bottom Console Identity Pill */}
+            <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#F2C968]/45 bg-[#8E6C24]/75 px-6 py-2 shadow-[0_10px_25px_rgba(0,0,0,0.45)]">
+              <span className="font-display text-xs font-semibold tracking-wide text-[#FAF3E0] sm:text-sm">
+                {PORTFOLIO_DATA.identity.name} | {PORTFOLIO_DATA.identity.heroRole}
               </span>
-            </motion.div>
+            </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.08 }}
-              className="mt-5 font-display text-sm font-bold uppercase tracking-[0.36em] text-[#00D9FF]"
-            >
-              {PORTFOLIO_DATA.identity.displayName}
-            </motion.p>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-3 font-display text-4xl font-bold leading-[1.04] tracking-tight text-[#F5F7FF] sm:text-5xl xl:text-[3.55rem]"
-            >
-              I Turn{' '}
-              <span className="bg-gradient-to-r from-[#FF2E4C] via-[#F5F7FF] to-[#00D9FF] bg-clip-text text-transparent">
-                Complex Data
-              </span>{' '}
-              Into Meaningful Intelligence.
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.22 }}
-              className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#A0A9BA] sm:text-base lg:mx-0"
-            >
-              {PORTFOLIO_DATA.identity.heroIntro}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.28 }}
-              className="mt-3 inline-flex items-center gap-2 font-mono text-xs text-[#00D9FF]"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-[#FF2E4C]" />
-              <span>&ldquo;{PORTFOLIO_DATA.identity.tagline}&rdquo;</span>
-            </motion.div>
-
-            {/* Clean Contrast Pill CTAs (echoing moodboard white pill + dark HUD pill) */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.34 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
-            >
+            {/* Primary CTAs */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <MagneticButton
                 onClick={() => scrollToSection('projects')}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#F5F7FF] px-7 py-3.5 font-display text-sm font-bold text-[#080B12] shadow-[0_0_32px_rgba(245,247,255,0.22)] transition-all hover:bg-[#00D9FF] hover:shadow-[0_0_36px_rgba(0,217,255,0.45)]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#FAF3E0] px-6 py-2.5 font-display text-xs font-bold text-[#14120B] shadow-[0_8px_24px_rgba(250,243,224,0.2)] transition-all hover:bg-[#F2C968]"
               >
+                <Sparkles className="h-3.5 w-3.5" />
                 <span>Explore My Work</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </MagneticButton>
 
               <MagneticButton
                 href={PORTFOLIO_DATA.identity.resumePath}
                 download={PORTFOLIO_DATA.identity.resumeFileName}
-                className="group inline-flex items-center gap-2.5 rounded-full border border-[#FF2E4C]/50 bg-[#080B12]/80 px-7 py-3.5 font-display text-sm font-semibold text-[#F5F7FF] backdrop-blur-xl transition-all hover:border-[#00D9FF] hover:bg-[#101622]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#F2C968]/55 bg-[#1B170D]/80 px-6 py-2.5 font-display text-xs font-semibold text-[#FAF3E0] transition-all hover:border-[#FAF3E0] hover:bg-[#2B2412]"
               >
-                <Download className="h-4 w-4 text-[#FF2E4C] transition-colors group-hover:text-[#00D9FF]" />
+                <Download className="h-3.5 w-3.5 text-[#F2C968]" />
                 <span>Download Resume</span>
               </MagneticButton>
-            </motion.div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* ==================== 3. GEOMETRIC BRIDGE & 3D METALLIC EMBLEM ==================== */}
+        <div className="relative mx-auto flex max-w-3xl items-center justify-between px-4 py-5 sm:px-8">
+          {/* Left Cream Pill Button (GitHub) */}
+          <a
+            href={PORTFOLIO_DATA.contact.github}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label="Muskan Jain on GitHub"
+            className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#F2C968]/50 bg-[#FAF3E0] text-[#14120B] shadow-[0_10px_25px_rgba(0,0,0,0.45)] transition-transform hover:-translate-y-0.5 hover:bg-[#F2C968]"
+          >
+            <Github className="h-5 w-5" />
+          </a>
+
+          {/* Center Golden Bracket + Metallic Monogram Emblem */}
+          <div className="relative flex items-center justify-center">
+            <div
+              aria-hidden="true"
+              className="h-10 w-36 rounded-full border-2 border-[#D4A237]/50 bg-[#D4A237]/15 blur-[1px] sm:w-52"
+            />
+            <div className="absolute flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#FAF3E0]/75 bg-gradient-to-br from-[#F4EFE4] via-[#BFB8A6] to-[#6E6758] font-serif-editorial text-xl font-bold text-[#1B170D] shadow-[0_10px_28px_rgba(0,0,0,0.65)]">
+              M
+            </div>
           </div>
 
-          {/* RIGHT: Cyber-Telemetry HUD & 10x10 Accuracy Matrix (Inspired by Top-Right Reference UI) */}
-          <motion.div
-            initial={{ opacity: 0, x: 32 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.72, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-4"
-          >
-            <div className="glass-panel relative overflow-hidden rounded-3xl border border-white/15 bg-[#080B12]/85 p-5 shadow-[0_24px_64px_-18px_rgba(255,46,76,0.22)]">
-              {/* Top slant accent bar */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#FF2E4C] via-[#00D9FF] to-[#5B8CFF]"
-              />
+          {/* Right Cream Pill Button (LinkedIn / Email) */}
+          <div className="flex items-center gap-2">
+            <a
+              href={PORTFOLIO_DATA.contact.linkedin}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="Muskan Jain on LinkedIn"
+              className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#F2C968]/50 bg-[#FAF3E0] text-[#14120B] shadow-[0_10px_25px_rgba(0,0,0,0.45)] transition-transform hover:-translate-y-0.5 hover:bg-[#F2C968]"
+            >
+              <Linkedin className="h-5 w-5" />
+            </a>
+            <a
+              href={`mailto:${PORTFOLIO_DATA.contact.email}`}
+              aria-label="Email Muskan Jain"
+              className="hidden h-11 w-11 items-center justify-center rounded-2xl border border-[#F2C968]/50 bg-[#FAF3E0] text-[#14120B] shadow-[0_10px_25px_rgba(0,0,0,0.45)] transition-transform hover:-translate-y-0.5 hover:bg-[#F2C968] sm:flex"
+            >
+              <Mail className="h-5 w-5" />
+            </a>
+          </div>
+        </div>
 
-              {/* HUD Header */}
-              <div className="flex items-start justify-between border-b border-white/10 pb-3.5">
-                <div>
-                  <p className="font-display text-base font-bold tracking-wider text-[#F5F7FF]">
-                    MUSKAN.JAIN
-                  </p>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#00D9FF]">
-                    B.TECH AI &amp; ML · 2023–PRESENT
-                  </p>
-                </div>
-                <span className="rounded-md border border-[#FF2E4C]/40 bg-[#FF2E4C]/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#FF2E4C]">
-                  ACTIVE
-                </span>
-              </div>
+        {/* ==================== 4. EXPERIENCE & HIGHLIGHTS FROSTED CARD ==================== */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="relative mx-auto mt-3 max-w-3xl"
+        >
+          {/* Floating Top Header Pill */}
+          <div className="relative z-20 mx-auto -mb-5 w-fit rounded-2xl border border-[#FAF3E0]/75 bg-gradient-to-b from-[#FAF3E0] to-[#D6CCB4] px-8 py-2.5 text-center text-[#14120B] shadow-[0_12px_28px_rgba(0,0,0,0.45)]">
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#4A3D1C]">
+              Data · Engineering · Analytics
+            </p>
+            <h2 className="font-display text-sm font-bold tracking-[0.14em] sm:text-base">
+              EXPERIENCE &amp; MILESTONES
+            </h2>
+          </div>
 
-              {/* Verified Project Metric Bars */}
-              <div className="mt-4 space-y-3">
-                <div>
-                  <div className="flex items-center justify-between font-mono text-[11px]">
-                    <span className="text-[#F5F7FF]">ResolveAI Ticket Triage</span>
-                    <span className="text-[#00D9FF]">~97%</span>
-                  </div>
-                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/10">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: '97%' }}
-                      transition={{ duration: 1.1, delay: 0.45, ease: 'easeOut' }}
-                      className="h-full rounded-full bg-gradient-to-r from-[#FF2E4C] to-[#00D9FF]"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between font-mono text-[11px]">
-                    <span className="text-[#F5F7FF]">E-Waste Random Forest</span>
-                    <span className="text-[#5B8CFF]">89%+</span>
-                  </div>
-                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/10">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: '89%' }}
-                      transition={{ duration: 1.1, delay: 0.6, ease: 'easeOut' }}
-                      className="h-full rounded-full bg-gradient-to-r from-[#5B8CFF] to-[#00D9FF]"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Dot-Grid Matrix Telemetry Card (Echoing the 85% blue dot-grid panel in moodboard) */}
-              <div className="mt-5 grid grid-cols-12 items-center gap-4 rounded-2xl border border-white/10 bg-[#07090F] p-3.5">
-                <div className="col-span-5">
-                  <div className="grid grid-cols-10 gap-1">
-                    {matrixCells.map((lit, idx) => (
-                      <span
-                        key={idx}
-                        className={`h-1.5 w-1.5 rounded-[1px] ${
-                          lit ? 'bg-[#5B8CFF]' : 'bg-white/15'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                <div className="col-span-7 space-y-1">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A0A9BA]">
-                    NLP Classification
-                  </p>
-                  <p className="font-display text-2xl font-bold text-[#F5F7FF]">
-                    ~97%{' '}
-                    <span className="font-mono text-xs font-normal text-[#00D9FF]">
-                      / 8+ classes
-                    </span>
-                  </p>
-                  <p className="text-[11px] leading-snug text-[#A0A9BA]">
-                    TF-IDF + optimised DB indexing
-                  </p>
-                </div>
-              </div>
+          {/* Warm Amber/Gold Container Card */}
+          <div className="relative rounded-[2rem] border border-[#F2C968]/45 bg-gradient-to-b from-[#E0B145]/90 via-[#C7932B]/88 to-[#9E731D]/92 px-6 pb-8 pt-10 text-center shadow-[0_24px_60px_-14px_rgba(0,0,0,0.85)] sm:px-10">
+            {/* Left Floating Pixel Companion */}
+            <div className="absolute -left-3 top-6 hidden sm:block">
+              <PixelGhostBadge flip />
             </div>
-          </motion.div>
-        </div>
-      </motion.div>
 
-      {/* BOTTOM STAGE: 3D Perspective Curved Showcase Arc (Inspired by Lower Panels of Moodboard) */}
-      <motion.div
-        initial={{ opacity: 0, y: 28 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, delay: 0.4 }}
-        className="relative z-10 mx-auto mt-12 w-full max-w-7xl px-5 sm:px-8"
-      >
-        <div className="mb-4 flex items-center justify-between">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#A0A9BA]">
-            Interactive Domain Panorama
-          </span>
-          <span className="font-mono text-[11px] text-[#00D9FF]">
-            Click any card to explore
-          </span>
-        </div>
+            {/* Right Floating Pill Tag */}
+            <div className="absolute -right-2 top-1/2 hidden -translate-y-1/2 rounded-xl border border-[#FAF3E0]/70 bg-[#FAF3E0]/90 px-3.5 py-2 text-xs font-semibold text-[#1B170D] shadow-lg md:block">
+              TMU · 2023–Present
+            </div>
 
-        {/* 3D Curved Panorama on Desktop, Clean Horizontal Cards on Mobile */}
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5 lg:items-end lg:gap-3 lg:[perspective:1400px]">
-          {CURVED_ARC_CARDS.map((card) => {
-            const Icon = card.icon;
-            const isHovered = hoveredArcCard === card.id;
-            return (
+            <ul className="mx-auto max-w-xl space-y-1.5 text-xs font-medium leading-relaxed text-[#14120B] sm:text-[13px]">
+              {highlights.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
+        </motion.div>
+
+        {/* ==================== 5. INTERACTIVE 5-CARD FANNED CAROUSEL + TOOL DOCK ==================== */}
+        <motion.div
+          initial={{ opacity: 0, y: 26 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.3 }}
+          className="relative mx-auto mt-10 max-w-3xl"
+        >
+          {/* Left & Right Golden Bracket Arcs */}
+          <div className="relative flex items-center justify-center py-4">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-2 hidden h-36 w-8 rounded-l-full border-l-[6px] border-[#D4A237]/80 sm:block"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-2 hidden h-36 w-8 rounded-r-full border-r-[6px] border-[#D4A237]/80 sm:block"
+            />
+
+            {/* Fanned Card Deck */}
+            <div className="relative flex h-64 w-full items-center justify-center sm:h-72">
+              {SHOWCASE_CARDS.map((card, index) => {
+                const offset = index - activeCardIndex;
+                const absOffset = Math.abs(offset);
+                const isCenter = offset === 0;
+
+                // Subtle fan placement
+                const translateX = offset * 68;
+                const translateY = absOffset * 10;
+                const rotateDeg = offset * 5.5;
+                const scale = isCenter ? 1 : Math.max(0.82, 1 - absOffset * 0.08);
+                const zIndex = 30 - absOffset * 5;
+
+                return (
+                  <button
+                    key={card.id}
+                    type="button"
+                    onClick={() => {
+                      if (isCenter) {
+                        scrollToSection(card.target);
+                      } else {
+                        setActiveCardIndex(index);
+                      }
+                    }}
+                    style={{
+                      transform: `translateX(${translateX}px) translateY(${translateY}px) rotate(${rotateDeg}deg) scale(${scale})`,
+                      zIndex,
+                    }}
+                    className={`absolute flex h-56 w-40 flex-col justify-between overflow-hidden rounded-2xl border bg-gradient-to-b ${card.bgClass} p-4 text-left shadow-[0_18px_38px_rgba(0,0,0,0.75)] transition-all duration-300 sm:h-64 sm:w-48 ${
+                      isCenter
+                        ? 'border-[#F2C968] ring-2 ring-[#F2C968]/45'
+                        : 'border-white/20 opacity-85 hover:opacity-100'
+                    }`}
+                  >
+                    <div>
+                      <span className="inline-block rounded-full border border-[#F2C968]/45 bg-[#14120B]/70 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#F2C968]">
+                        {card.badge}
+                      </span>
+                      <h3 className="mt-3 font-display text-sm font-bold leading-snug text-[#FAF3E0] sm:text-base">
+                        {card.title}
+                      </h3>
+                      <p className="mt-1 font-mono text-[11px] font-semibold text-[#F2C968]">
+                        {card.metric}
+                      </p>
+                    </div>
+
+                    <div className="space-y-2 border-t border-white/15 pt-2.5">
+                      <p className="text-[10px] leading-relaxed text-[#FAF3E0]/80 sm:text-[11px]">
+                        {card.summary}
+                      </p>
+                      <span className="inline-block font-pixel text-[9px] uppercase text-[#F2C968]">
+                        {isCenter ? 'Open Section →' : 'Focus'}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+
+              {/* Prev / Next Controls */}
               <button
-                key={card.id}
                 type="button"
-                onMouseEnter={() => setHoveredArcCard(card.id)}
-                onMouseLeave={() => setHoveredArcCard(null)}
-                onClick={() => scrollToSection(card.target)}
-                style={{
-                  transform: isHovered
-                    ? 'translateY(-4px) rotateY(0deg) scale(1.03)'
-                    : `translateY(${card.offsetY}px) rotateY(${card.tiltDeg}deg)`,
-                }}
-                className={`group relative overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-br ${card.gradient} p-4 text-left backdrop-blur-xl transition-all duration-300 hover:border-[#00D9FF]/60 hover:shadow-[0_18px_40px_-14px_rgba(0,217,255,0.28)] max-lg:!transform-none`}
+                onClick={handlePrev}
+                aria-label="Previous showcase card"
+                className="absolute left-3 z-40 flex h-9 w-9 items-center justify-center rounded-lg border border-[#F2C968]/50 bg-[#1B170D]/90 text-[#FAF3E0] shadow-lg transition-colors hover:bg-[#D4A237] hover:text-[#14120B] sm:left-16"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#00D9FF]">
-                    {card.tag}
-                  </span>
-                  <Icon className="h-4 w-4 text-[#F5F7FF]/80 transition-colors group-hover:text-[#00D9FF]" />
-                </div>
-
-                <h2 className="mt-3 font-display text-sm font-semibold text-[#F5F7FF]">
-                  {card.title}
-                </h2>
-                <p className="mt-1 font-mono text-[11px] text-[#A0A9BA]">
-                  {card.metric}
-                </p>
+                <ChevronLeft className="h-5 w-5" />
               </button>
-            );
-          })}
-        </div>
-      </motion.div>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next showcase card"
+                className="absolute right-3 z-40 flex h-9 w-9 items-center justify-center rounded-lg border border-[#F2C968]/50 bg-[#1B170D]/90 text-[#FAF3E0] shadow-lg transition-colors hover:bg-[#D4A237] hover:text-[#14120B] sm:right-16"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Pill Action Label Below Carousel */}
+          <div className="mt-3 flex justify-center">
+            <button
+              type="button"
+              onClick={() => scrollToSection('projects')}
+              className="rounded-full border border-[#F2C968]/45 bg-[#6E5520]/85 px-7 py-2 font-pixel text-xs tracking-[0.18em] text-[#FAF3E0] shadow-[0_10px_24px_rgba(0,0,0,0.5)] transition-all hover:bg-[#D4A237] hover:text-[#14120B]"
+            >
+              EXPLORE PROJECTS
+            </button>
+          </div>
+
+          {/* Bottom Tech Stack App-Icon Dock */}
+          <div className="mx-auto mt-6 flex w-fit flex-wrap items-center justify-center gap-3 rounded-3xl border border-[#F2C968]/35 bg-gradient-to-b from-[#B38629]/80 to-[#6D5016]/90 px-5 py-3.5 shadow-[0_20px_45px_rgba(0,0,0,0.75)]">
+            {TOOL_DOCK.map((tool) => (
+              <button
+                key={tool.label}
+                type="button"
+                onClick={() => scrollToSection('skills')}
+                title={tool.label}
+                aria-label={`View ${tool.label} in Skills`}
+                className={`flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-gradient-to-br ${tool.bg} font-display text-xs font-extrabold ${tool.text} shadow-md transition-transform hover:-translate-y-1 hover:scale-105`}
+              >
+                {tool.short}
+              </button>
+            ))}
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 };

@@ -44,21 +44,21 @@ export const CustomCursor: React.FC = () => {
     <>
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9999] hidden -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#00D9FF]/55 md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] hidden -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F2C968]/60 md:block"
         style={{
           x: cursorX,
           y: cursorY,
           width: isInteractive ? 42 : 26,
           height: isInteractive ? 42 : 26,
           backgroundColor: isInteractive
-            ? 'rgba(91, 140, 255, 0.12)'
+            ? 'rgba(212, 162, 55, 0.14)'
             : 'transparent',
           transition: 'width 0.2s ease, height 0.2s ease, background-color 0.2s ease',
         }}
       />
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9999] hidden h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00D9FF] shadow-[0_0_10px_#00D9FF] md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] hidden h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F2C968] shadow-[0_0_10px_#F2C968] md:block"
         style={{
           x: cursorX,
           y: cursorY,

@@ -30,7 +30,7 @@ export const SoftSkillsSection: React.FC = () => {
     <section id="soft-skills" className="relative py-24 sm:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F2C968]/20 to-transparent"
       />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -42,7 +42,6 @@ export const SoftSkillsSection: React.FC = () => {
         />
 
         <div className="grid items-stretch gap-6 lg:grid-cols-12">
-          {/* Interactive Capability Node Constellation */}
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-1">
             {PORTFOLIO_DATA.softSkills.map((skill, idx) => {
               const Icon = SOFT_SKILL_ICONS[skill.id] || Compass;
@@ -55,25 +54,25 @@ export const SoftSkillsSection: React.FC = () => {
                   onMouseEnter={() => setActiveId(skill.id)}
                   className={`group flex items-center justify-between rounded-2xl border px-5 py-4 text-left transition-all duration-300 ${
                     isSelected
-                      ? 'border-[#00D9FF]/55 bg-gradient-to-r from-[#5B8CFF]/18 via-[#101622] to-[#101622] shadow-[0_0_28px_rgba(0,217,255,0.12)]'
-                      : 'border-white/[0.08] bg-[#101622]/45 hover:border-white/20 hover:bg-[#101622]/80'
+                      ? 'border-[#F2C968]/65 bg-gradient-to-r from-[#D4A237]/22 via-[#1E1A0F] to-[#1E1A0F] shadow-[0_0_28px_rgba(212,162,55,0.16)]'
+                      : 'border-[#F2C968]/15 bg-[#1E1A0F]/45 hover:border-[#F2C968]/35 hover:bg-[#1E1A0F]/80'
                   }`}
                 >
                   <div className="flex items-center gap-4">
                     <span
                       className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
                         isSelected
-                          ? 'border-[#00D9FF]/50 bg-[#00D9FF]/15 text-[#00D9FF]'
-                          : 'border-white/10 bg-[#080B12] text-[#A0A9BA] group-hover:text-[#F5F7FF]'
+                          ? 'border-[#F2C968]/55 bg-[#D4A237]/20 text-[#F2C968]'
+                          : 'border-white/10 bg-[#14120B] text-[#C4B99D] group-hover:text-[#FAF3E0]'
                       }`}
                     >
                       <Icon className="h-4 w-4" />
                     </span>
                     <div>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A0A9BA]">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C4B99D]">
                         Capability 0{idx + 1}
                       </span>
-                      <p className="font-display text-base font-semibold text-[#F5F7FF]">
+                      <p className="font-display text-base font-semibold text-[#FAF3E0]">
                         {skill.title}
                       </p>
                     </div>
@@ -82,7 +81,7 @@ export const SoftSkillsSection: React.FC = () => {
                   <span
                     className={`h-2.5 w-2.5 rounded-full transition-all ${
                       isSelected
-                        ? 'scale-110 bg-[#00D9FF] shadow-[0_0_12px_#00D9FF]'
+                        ? 'scale-110 bg-[#F2C968] shadow-[0_0_12px_#F2C968]'
                         : 'bg-white/15 group-hover:bg-white/40'
                     }`}
                   />
@@ -91,7 +90,6 @@ export const SoftSkillsSection: React.FC = () => {
             })}
           </div>
 
-          {/* Live Spotlight Detail Panel */}
           <motion.div
             key={activeSkill.id}
             initial={{ opacity: 0, y: 10 }}
@@ -101,28 +99,28 @@ export const SoftSkillsSection: React.FC = () => {
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full bg-[#5B8CFF]/15 blur-3xl"
+              className="pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full bg-[#D4A237]/18 blur-3xl"
             />
 
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#5B8CFF]/35 bg-[#5B8CFF]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[#5B8CFF]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#F2C968]/40 bg-[#D4A237]/15 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[#F2C968]">
                 Active Focus
               </span>
 
-              <h3 className="mt-5 font-display text-2xl font-bold text-[#F5F7FF] sm:text-3xl">
+              <h3 className="mt-5 font-display text-2xl font-bold text-[#FAF3E0] sm:text-3xl">
                 {activeSkill.title}
               </h3>
 
-              <p className="mt-4 text-base leading-relaxed text-[#A0A9BA]">
+              <p className="mt-4 text-base leading-relaxed text-[#C4B99D]">
                 {activeSkill.summary}
               </p>
             </div>
 
-            <div className="mt-8 rounded-2xl border border-[#00D9FF]/20 bg-[#080B12]/75 p-5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#00D9FF]">
+            <div className="mt-8 rounded-2xl border border-[#F2C968]/25 bg-[#14120B]/80 p-5">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#F2C968]">
                 In Practice
               </span>
-              <p className="mt-1.5 font-display text-sm font-medium text-[#F5F7FF]">
+              <p className="mt-1.5 font-display text-sm font-medium text-[#FAF3E0]">
                 {activeSkill.impact}
               </p>
             </div>

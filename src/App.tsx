@@ -16,7 +16,7 @@ import { ScrollProgress } from './components/ui/ScrollProgress';
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#080B12] text-[#F5F7FF]">
+      <div className="relative min-h-screen bg-[#14120B] text-[#FAF3E0]">
         <ScrollProgress />
         <CustomCursor />
         <Navbar />

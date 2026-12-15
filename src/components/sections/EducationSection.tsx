@@ -9,7 +9,7 @@ export const EducationSection: React.FC = () => {
     <section id="education" className="relative py-24 sm:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F2C968]/20 to-transparent"
       />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -34,13 +34,12 @@ export const EducationSection: React.FC = () => {
                   isCurrent ? 'lg:col-span-7' : 'lg:col-span-5'
                 }`}
               >
-                {/* Accent top border glow */}
                 <div
                   aria-hidden="true"
                   className={`absolute inset-x-0 top-0 h-[2px] ${
                     isCurrent
-                      ? 'bg-gradient-to-r from-[#5B8CFF] via-[#00D9FF] to-[#9275FF]'
-                      : 'bg-gradient-to-r from-[#9275FF]/60 to-transparent'
+                      ? 'bg-gradient-to-r from-[#FAF3E0] via-[#F2C968] to-[#D4A237]'
+                      : 'bg-gradient-to-r from-[#D4A237]/60 to-transparent'
                   }`}
                 />
 
@@ -48,13 +47,13 @@ export const EducationSection: React.FC = () => {
                   <span
                     className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-wider ${
                       isCurrent
-                        ? 'border-[#00D9FF]/35 bg-[#00D9FF]/10 text-[#00D9FF]'
-                        : 'border-white/15 bg-white/[0.04] text-[#A0A9BA]'
+                        ? 'border-[#F2C968]/40 bg-[#D4A237]/15 text-[#F2C968]'
+                        : 'border-white/15 bg-white/[0.04] text-[#C4B99D]'
                     }`}
                   >
                     {isCurrent ? (
                       <>
-                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#00D9FF]" />
+                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#F2C968]" />
                         <span>Currently Pursuing</span>
                       </>
                     ) : (
@@ -65,31 +64,31 @@ export const EducationSection: React.FC = () => {
                     )}
                   </span>
 
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#A0A9BA]">
-                    <Calendar className="h-3.5 w-3.5 text-[#5B8CFF]" />
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#C4B99D]">
+                    <Calendar className="h-3.5 w-3.5 text-[#F2C968]" />
                     {edu.period}
                   </span>
                 </div>
 
                 <div className="mt-6 flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#5B8CFF]/30 bg-[#5B8CFF]/10 text-[#5B8CFF]">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#F2C968]/35 bg-[#D4A237]/15 text-[#F2C968]">
                     <GraduationCap className="h-6 w-6" />
                   </span>
                   <div>
-                    <h3 className="font-display text-xl font-semibold leading-snug text-[#F5F7FF] sm:text-2xl">
+                    <h3 className="font-display text-xl font-semibold leading-snug text-[#FAF3E0] sm:text-2xl">
                       {edu.degree}
                     </h3>
-                    <p className="mt-2 font-display text-base font-medium text-[#00D9FF]">
+                    <p className="mt-2 font-display text-base font-medium text-[#F2C968]">
                       {edu.institution}
                     </p>
-                    <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#A0A9BA]">
-                      <MapPin className="h-3.5 w-3.5 text-[#9275FF]" />
+                    <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#C4B99D]">
+                      <MapPin className="h-3.5 w-3.5 text-[#D4A237]" />
                       {edu.location}
                     </p>
                   </div>
                 </div>
 
-                <p className="mt-6 border-t border-white/[0.08] pt-5 text-sm leading-relaxed text-[#A0A9BA]">
+                <p className="mt-6 border-t border-[#F2C968]/15 pt-5 text-sm leading-relaxed text-[#C4B99D]">
                   {edu.focus}
                 </p>
               </motion.article>

@@ -27,22 +27,22 @@ const ACCENT_STYLES: Record<
   { border: string; badge: string; glow: string; dot: string }
 > = {
   blue: {
-    border: 'border-[#5B8CFF]/25 hover:border-[#5B8CFF]/55',
-    badge: 'border-[#5B8CFF]/30 bg-[#5B8CFF]/10 text-[#5B8CFF]',
-    glow: 'rgba(91, 140, 255, 0.16)',
-    dot: 'bg-[#5B8CFF]',
+    border: 'border-[#F2C968]/25 hover:border-[#F2C968]/60',
+    badge: 'border-[#F2C968]/35 bg-[#D4A237]/15 text-[#F2C968]',
+    glow: 'rgba(242, 201, 104, 0.18)',
+    dot: 'bg-[#F2C968]',
   },
   cyan: {
-    border: 'border-[#00D9FF]/25 hover:border-[#00D9FF]/55',
-    badge: 'border-[#00D9FF]/30 bg-[#00D9FF]/10 text-[#00D9FF]',
-    glow: 'rgba(0, 217, 255, 0.15)',
-    dot: 'bg-[#00D9FF]',
+    border: 'border-[#D4A237]/30 hover:border-[#F2C968]/60',
+    badge: 'border-[#D4A237]/40 bg-[#D4A237]/15 text-[#FAF3E0]',
+    glow: 'rgba(212, 162, 55, 0.18)',
+    dot: 'bg-[#D4A237]',
   },
   purple: {
-    border: 'border-[#9275FF]/25 hover:border-[#9275FF]/55',
-    badge: 'border-[#9275FF]/30 bg-[#9275FF]/10 text-[#9275FF]',
-    glow: 'rgba(146, 117, 255, 0.16)',
-    dot: 'bg-[#9275FF]',
+    border: 'border-[#FAF3E0]/20 hover:border-[#F2C968]/55',
+    badge: 'border-[#FAF3E0]/25 bg-[#FAF3E0]/10 text-[#FAF3E0]',
+    glow: 'rgba(250, 243, 224, 0.14)',
+    dot: 'bg-[#FAF3E0]',
   },
 };
 
@@ -65,7 +65,7 @@ export const SkillsSection: React.FC = () => {
     <section id="skills" className="relative py-24 sm:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F2C968]/20 to-transparent"
       />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -77,15 +77,14 @@ export const SkillsSection: React.FC = () => {
             description="Tools, languages, and analytical frameworks I use across data engineering, exploratory analysis, predictive modelling, and visual storytelling."
           />
 
-          {/* Interactive Category Filter */}
           <div className="mb-14 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}
               className={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition-all ${
                 selectedCategory === 'all'
-                  ? 'border-[#00D9FF] bg-[#00D9FF]/15 text-[#F5F7FF]'
-                  : 'border-white/10 bg-[#101622]/60 text-[#A0A9BA] hover:text-[#F5F7FF]'
+                  ? 'border-[#F2C968] bg-[#D4A237]/20 text-[#FAF3E0]'
+                  : 'border-white/10 bg-[#1E1A0F]/70 text-[#C4B99D] hover:text-[#FAF3E0]'
               }`}
             >
               All ({PORTFOLIO_DATA.skillCategories.length})
@@ -97,8 +96,8 @@ export const SkillsSection: React.FC = () => {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition-all ${
                   selectedCategory === cat.id
-                    ? 'border-[#5B8CFF] bg-[#5B8CFF]/20 text-[#F5F7FF]'
-                    : 'border-white/10 bg-[#101622]/60 text-[#A0A9BA] hover:text-[#F5F7FF]'
+                    ? 'border-[#F2C968] bg-[#D4A237]/25 text-[#FAF3E0]'
+                    : 'border-white/10 bg-[#1E1A0F]/70 text-[#C4B99D] hover:text-[#FAF3E0]'
                 }`}
               >
                 {cat.title}
@@ -107,7 +106,6 @@ export const SkillsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Meaningful End-to-End Analytics Flow Bar (No fake percentages) */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -115,7 +113,7 @@ export const SkillsSection: React.FC = () => {
           transition={{ duration: 0.6 }}
           className="glass-panel mb-10 rounded-2xl p-4 sm:p-5"
         >
-          <div className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#00D9FF]">
+          <div className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2C968]">
             <Cpu className="h-3.5 w-3.5" />
             <span>End-to-End Intelligence Workflow</span>
           </div>
@@ -123,12 +121,12 @@ export const SkillsSection: React.FC = () => {
             {pipelineStages.map((stage, i) => (
               <div
                 key={stage}
-                className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-[#080B12]/70 px-3.5 py-2.5"
+                className="flex items-center gap-3 rounded-xl border border-[#F2C968]/15 bg-[#14120B]/75 px-3.5 py-2.5"
               >
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#5B8CFF]/30 to-[#00D9FF]/20 font-mono text-[11px] font-semibold text-[#00D9FF]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F2C968]/30 to-[#D4A237]/20 font-mono text-[11px] font-semibold text-[#F2C968]">
                   0{i + 1}
                 </span>
-                <span className="text-xs font-medium text-[#F5F7FF]/90">
+                <span className="text-xs font-medium text-[#FAF3E0]/90">
                   {stage}
                 </span>
               </div>
@@ -136,14 +134,10 @@ export const SkillsSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Bento Skill Category Grid */}
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {visibleCategories.map((category, idx) => {
             const Icon = CATEGORY_ICONS[category.id] || Code2;
             const style = ACCENT_STYLES[category.accent];
-            const isWide =
-              selectedCategory === 'all' &&
-              (category.id === 'data-analysis' || category.id === 'big-data');
 
             return (
               <motion.div
@@ -153,7 +147,6 @@ export const SkillsSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, delay: idx * 0.06 }}
-                className={isWide && visibleCategories.length > 3 ? 'xl:col-span-1' : ''}
               >
                 <TiltCard
                   maxTilt={4.5}
@@ -168,13 +161,13 @@ export const SkillsSection: React.FC = () => {
                         <Icon className="h-5 w-5" />
                       </span>
                       <div>
-                        <h3 className="font-display text-lg font-semibold text-[#F5F7FF]">
+                        <h3 className="font-display text-lg font-semibold text-[#FAF3E0]">
                           {category.title}
                         </h3>
-                        <p className="text-xs text-[#A0A9BA]">{category.subtitle}</p>
+                        <p className="text-xs text-[#C4B99D]">{category.subtitle}</p>
                       </div>
                     </div>
-                    <span className="font-mono text-xs text-[#A0A9BA]">
+                    <span className="font-mono text-xs text-[#C4B99D]">
                       {category.skills.length} items
                     </span>
                   </div>
@@ -183,10 +176,10 @@ export const SkillsSection: React.FC = () => {
                     {category.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="group inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#080B12]/75 px-3.5 py-2 text-xs font-medium text-[#F5F7FF]/90 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-[#101622]"
+                        className="group inline-flex items-center gap-2 rounded-xl border border-[#F2C968]/15 bg-[#14120B]/75 px-3.5 py-2 text-xs font-medium text-[#FAF3E0]/90 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F2C968]/50 hover:bg-[#1E1A0F]"
                       >
                         <span
-                          className={`h-1.5 w-1.5 rounded-full ${style.dot} opacity-75 transition-opacity group-hover:opacity-100`}
+                          className={`h-1.5 w-1.5 rounded-full ${style.dot} opacity-80 transition-opacity group-hover:opacity-100`}
                         />
                         <span>{skill}</span>
                       </span>

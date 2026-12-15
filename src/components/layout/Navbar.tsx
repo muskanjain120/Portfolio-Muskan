@@ -24,11 +24,7 @@ export const Navbar: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
@@ -47,8 +43,8 @@ export const Navbar: React.FC = () => {
       <header
         className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'border-b border-white/[0.08] bg-[#080B12]/78 py-3 backdrop-blur-xl shadow-[0_12px_40px_-16px_rgba(0,0,0,0.8)]'
-            : 'bg-transparent py-5'
+            ? 'border-b border-[#F2C968]/15 bg-[#14120B]/82 py-3 backdrop-blur-xl shadow-[0_12px_40px_-16px_rgba(0,0,0,0.85)]'
+            : 'bg-transparent py-4'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -61,15 +57,15 @@ export const Navbar: React.FC = () => {
             }}
             className="group inline-flex items-center gap-3 focus:outline-none"
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#FF2E4C]/45 bg-[#101622]/90 font-display text-sm font-bold tracking-wider text-[#F5F7FF] transition-colors group-hover:border-[#00D9FF]">
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#F2C968]/45 bg-[#1E1A0F]/90 font-serif-editorial text-sm font-bold tracking-wider text-[#FAF3E0] transition-colors group-hover:border-[#F2C968]">
               MJ
-              <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#FF2E4C] shadow-[0_0_8px_#FF2E4C]" />
+              <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#F2C968] shadow-[0_0_8px_#F2C968]" />
             </span>
             <div className="hidden sm:block">
-              <span className="block font-display text-sm font-semibold tracking-[0.14em] text-[#F5F7FF]">
+              <span className="block font-display text-sm font-semibold tracking-[0.14em] text-[#FAF3E0]">
                 MUSKAN JAIN
               </span>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#A0A9BA]">
+              <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#C4B99D]">
                 Data · AI &amp; ML
               </span>
             </div>
@@ -78,7 +74,7 @@ export const Navbar: React.FC = () => {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-1 rounded-full border border-white/[0.08] bg-[#101622]/65 p-1.5 backdrop-blur-xl lg:flex"
+            className="hidden items-center gap-1 rounded-full border border-[#F2C968]/20 bg-[#1E1A0F]/75 p-1.5 backdrop-blur-xl lg:flex"
           >
             {PORTFOLIO_DATA.navigation.map((item) => {
               const isActive = activeSection === item.id;
@@ -92,8 +88,8 @@ export const Navbar: React.FC = () => {
                   }}
                   className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors duration-200 ${
                     isActive
-                      ? 'text-[#F5F7FF]'
-                      : 'text-[#A0A9BA] hover:text-[#F5F7FF]'
+                      ? 'text-[#14120B] font-semibold'
+                      : 'text-[#C4B99D] hover:text-[#FAF3E0]'
                   }`}
                 >
                   {isActive && (
@@ -104,7 +100,7 @@ export const Navbar: React.FC = () => {
                         stiffness: 380,
                         damping: 30,
                       }}
-                      className="absolute inset-0 -z-10 rounded-full border border-[#5B8CFF]/40 bg-gradient-to-r from-[#5B8CFF]/25 via-[#00D9FF]/15 to-[#9275FF]/20 shadow-[0_0_18px_rgba(91,140,255,0.22)]"
+                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-[#F2C968] to-[#D4A237] shadow-[0_0_18px_rgba(212,162,55,0.35)]"
                     />
                   )}
                   {item.label}
@@ -118,9 +114,9 @@ export const Navbar: React.FC = () => {
             <MagneticButton
               href={PORTFOLIO_DATA.identity.resumePath}
               download={PORTFOLIO_DATA.identity.resumeFileName}
-              className="hidden items-center gap-2 rounded-full border border-[#00D9FF]/35 bg-[#5B8CFF]/15 px-4 py-2 text-xs font-semibold tracking-wide text-[#F5F7FF] backdrop-blur-md transition-all hover:border-[#00D9FF] hover:bg-[#5B8CFF]/25 hover:shadow-[0_0_24px_rgba(0,217,255,0.25)] sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full border border-[#F2C968]/45 bg-[#D4A237]/15 px-4 py-2 text-xs font-semibold tracking-wide text-[#FAF3E0] backdrop-blur-md transition-all hover:border-[#F2C968] hover:bg-[#D4A237]/30 sm:inline-flex"
             >
-              <Download className="h-3.5 w-3.5 text-[#00D9FF]" />
+              <Download className="h-3.5 w-3.5 text-[#F2C968]" />
               <span>Resume</span>
             </MagneticButton>
 
@@ -129,7 +125,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#101622]/80 text-[#F5F7FF] backdrop-blur-md transition-colors hover:border-[#5B8CFF]/50 lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#F2C968]/25 bg-[#1E1A0F]/85 text-[#FAF3E0] backdrop-blur-md transition-colors hover:border-[#F2C968] lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -145,7 +141,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-[#080B12]/92 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-40 bg-[#14120B]/95 backdrop-blur-2xl lg:hidden"
           >
             <div className="flex h-full flex-col justify-between px-6 pb-10 pt-24">
               <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
@@ -164,12 +160,12 @@ export const Navbar: React.FC = () => {
                       }}
                       className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 font-display text-lg font-medium transition-all ${
                         isActive
-                          ? 'border-[#5B8CFF]/45 bg-[#5B8CFF]/15 text-[#F5F7FF]'
-                          : 'border-white/[0.06] bg-[#101622]/50 text-[#A0A9BA] hover:text-[#F5F7FF]'
+                          ? 'border-[#F2C968]/60 bg-[#D4A237]/20 text-[#FAF3E0]'
+                          : 'border-white/[0.08] bg-[#1E1A0F]/65 text-[#C4B99D] hover:text-[#FAF3E0]'
                       }`}
                     >
                       <span>{item.label}</span>
-                      <span className="font-mono text-xs text-[#00D9FF]">
+                      <span className="font-mono text-xs text-[#F2C968]">
                         0{idx + 1}
                       </span>
                     </motion.a>
@@ -181,7 +177,7 @@ export const Navbar: React.FC = () => {
                 <a
                   href={PORTFOLIO_DATA.identity.resumePath}
                   download={PORTFOLIO_DATA.identity.resumeFileName}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#5B8CFF] to-[#00D9FF] px-5 py-3.5 font-display text-sm font-semibold text-[#080B12] shadow-[0_0_28px_rgba(0,217,255,0.3)]"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#F2C968] to-[#D4A237] px-5 py-3.5 font-display text-sm font-semibold text-[#14120B]"
                 >
                   <Download className="h-4 w-4" />
                   <span>Download Resume (PDF)</span>

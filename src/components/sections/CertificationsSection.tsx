@@ -10,7 +10,7 @@ export const CertificationsSection: React.FC = () => {
     <section id="certifications" className="relative py-24 sm:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F2C968]/20 to-transparent"
       />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -34,11 +34,7 @@ export const CertificationsSection: React.FC = () => {
               >
                 <TiltCard
                   maxTilt={5.5}
-                  glowColor={
-                    isAchievement
-                      ? 'rgba(146, 117, 255, 0.18)'
-                      : 'rgba(0, 217, 255, 0.15)'
-                  }
+                  glowColor="rgba(242, 201, 104, 0.18)"
                   className="glass-panel glass-panel-hover flex h-full flex-col justify-between rounded-2xl p-6"
                 >
                   <div>
@@ -46,8 +42,8 @@ export const CertificationsSection: React.FC = () => {
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${
                           isAchievement
-                            ? 'border-[#9275FF]/35 bg-[#9275FF]/15 text-[#9275FF]'
-                            : 'border-[#00D9FF]/30 bg-[#00D9FF]/10 text-[#00D9FF]'
+                            ? 'border-[#FAF3E0]/35 bg-[#FAF3E0]/12 text-[#FAF3E0]'
+                            : 'border-[#F2C968]/35 bg-[#D4A237]/15 text-[#F2C968]'
                         }`}
                       >
                         {isAchievement ? (
@@ -58,21 +54,21 @@ export const CertificationsSection: React.FC = () => {
                         <span>{item.kind}</span>
                       </span>
 
-                      <span className="font-mono text-xs text-[#A0A9BA]/70">
+                      <span className="font-mono text-xs text-[#C4B99D]/75">
                         0{idx + 1}
                       </span>
                     </div>
 
-                    <h3 className="mt-5 font-display text-lg font-semibold text-[#F5F7FF]">
+                    <h3 className="mt-5 font-display text-lg font-semibold text-[#FAF3E0]">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-sm text-[#A0A9BA]">
+                    <p className="mt-1.5 text-sm text-[#C4B99D]">
                       {item.issuer}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#5B8CFF]">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#F2C968]/15 pt-4">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#F2C968]">
                       <Award className="h-3.5 w-3.5" />
                       <span>{item.detail ?? 'Verified Credential'}</span>
                     </span>
